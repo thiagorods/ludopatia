@@ -74,8 +74,7 @@ public class TesteMarcoInfluencia {
                             "Empresa Teste Marcos",
                             StatusPartida.EM_ANDAMENTO,
                             0,
-                            0,
-                            null
+                            0
                     );
 
                     long idPartida = partidaDao.criar(partida);

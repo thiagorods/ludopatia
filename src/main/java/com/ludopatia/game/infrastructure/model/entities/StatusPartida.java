@@ -5,6 +5,7 @@ public enum StatusPartida {
     EM_ANDAMENTO,
     PAUSADO,
     VITORIA,
-    DERROTA
+    DERROTA,
+    EM_FALENCIA
 
 }

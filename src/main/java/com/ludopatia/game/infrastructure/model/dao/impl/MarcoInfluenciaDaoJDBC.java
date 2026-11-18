@@ -3,6 +3,7 @@ package com.ludopatia.game.infrastructure.model.dao.impl;
 import com.ludopatia.game.infrastructure.model.dao.MarcoInfluenciaDao;
 import com.ludopatia.game.infrastructure.model.entities.MarcoInfluencia;
 import com.ludopatia.game.infrastructure.model.entities.TipoCondicaoMarco;
+import com.ludopatia.game.infrastructure.model.entities.EstadoMarco;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -100,4 +101,62 @@ public class MarcoInfluenciaDaoJDBC implements MarcoInfluenciaDao {
                 rs.getInt("valor_recompensa")
         );
     }
+
+
+    @Override
+    public List<EstadoMarco> listarEstadosPorPartida(
+            long idPartida) throws SQLException {
+
+        String sql = """
+            SELECT
+                m.id_marco,
+                m.nome,
+                m.descricao,
+                m.tipo_condicao,
+                m.valor_condicao,
+                m.valor_recompensa,
+                pm.id_marco AS marco_conquistado,
+                pm.ciclo_concluido
+            FROM marco_influencia m
+            LEFT JOIN partida_marco pm
+                ON pm.id_marco = m.id_marco
+               AND pm.id_partida = ?
+            ORDER BY m.id_marco
+            """;
+
+        List<EstadoMarco> estados = new ArrayList<>();
+
+        try (PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setLong(1, idPartida);
+
+            try (ResultSet rs = statement.executeQuery()) {
+
+                while (rs.next()) {
+
+                    // Reaproveita o mapeamento já existente.
+                    MarcoInfluencia marco = mapearMarco(rs);
+
+                    boolean conquistado =
+                            rs.getObject("marco_conquistado") != null;
+
+                    Integer cicloConquista = null;
+
+                    if (conquistado) {
+                        cicloConquista = rs.getInt("ciclo_concluido");
+                    }
+
+                    estados.add(new EstadoMarco(
+                            marco,
+                            conquistado,
+                            cicloConquista
+                    ));
+                }
+            }
+        }
+
+        return estados;
+    }
+
 }

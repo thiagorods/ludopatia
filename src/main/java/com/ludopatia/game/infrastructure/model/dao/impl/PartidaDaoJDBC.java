@@ -1,3 +1,4 @@
+
 package com.ludopatia.game.infrastructure.model.dao.impl;
 
 import com.ludopatia.game.infrastructure.model.dao.PartidaDao;
@@ -9,7 +10,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Types;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +25,7 @@ public class PartidaDaoJDBC implements PartidaDao {
     }
 
     @Override
-    public long criar(Partida partida) throws SQLException {
+    public int criar(Partida partida) throws SQLException {
 
         Objects.requireNonNull(partida);
 
@@ -41,10 +41,9 @@ public class PartidaDaoJDBC implements PartidaDao {
                     nome_empresa,
                     status,
                     ciclo,
-                    valor_influencia,
-                    valor_capital
+                    valor_influencia
                 )
-                VALUES (?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement statement =
@@ -56,34 +55,43 @@ public class PartidaDaoJDBC implements PartidaDao {
             statement.setInt(4, partida.getCiclo());
             statement.setInt(5, partida.getValorInfluencia());
 
-            if (partida.getValorCapital() == null) {
-                statement.setNull(6, Types.INTEGER);
-            } else {
-                statement.setInt(6, partida.getValorCapital());
+            if (statement.executeUpdate() != 1) {
+                throw new SQLException(
+                        "Não foi possível criar a partida."
+                );
             }
-
-            statement.executeUpdate();
         }
 
-        // Recupera o ID criado pelo SQLite nesta conexão.
         try (Statement statement = connection.createStatement();
              ResultSet rs = statement.executeQuery(
                      "SELECT last_insert_rowid()")) {
 
             if (rs.next()) {
-                return rs.getLong(1);
+                long idGerado = rs.getLong(1);
+
+                if (idGerado <= 0) {
+                    throw new SQLException(
+                            "O SQLite retornou um ID inválido."
+                    );
+                }
+
+                return Math.toIntExact(idGerado);
             }
         }
 
-        throw new SQLException("Não foi possível recuperar o ID da partida.");
+        throw new SQLException(
+                "Não foi possível recuperar o ID da partida."
+        );
     }
 
     @Override
-    public Optional<Partida> buscarPorId(long id) throws SQLException {
+    public Optional<Partida> buscarPorId(long id)
+            throws SQLException {
 
         String sql = """
-                SELECT id_partida, id_pais_inicial, nome_empresa,
-                       status, ciclo, valor_influencia, valor_capital
+                SELECT id_partida, id_pais_inicial,
+                       nome_empresa, status, ciclo,
+                       valor_influencia
                 FROM partida
                 WHERE id_partida = ?
                 """;
@@ -105,11 +113,13 @@ public class PartidaDaoJDBC implements PartidaDao {
     }
 
     @Override
-    public List<Partida> listarTodas() throws SQLException {
+    public List<Partida> listarTodas()
+            throws SQLException {
 
         String sql = """
-                SELECT id_partida, id_pais_inicial, nome_empresa,
-                       status, ciclo, valor_influencia, valor_capital
+                SELECT id_partida, id_pais_inicial,
+                       nome_empresa, status, ciclo,
+                       valor_influencia
                 FROM partida
                 ORDER BY id_partida DESC
                 """;
@@ -129,7 +139,8 @@ public class PartidaDaoJDBC implements PartidaDao {
     }
 
     @Override
-    public boolean atualizar(Partida partida) throws SQLException {
+    public boolean atualizar(Partida partida)
+            throws SQLException {
 
         Objects.requireNonNull(partida);
 
@@ -144,8 +155,7 @@ public class PartidaDaoJDBC implements PartidaDao {
                 SET nome_empresa = ?,
                     status = ?,
                     ciclo = ?,
-                    valor_influencia = ?,
-                    valor_capital = ?
+                    valor_influencia = ?
                 WHERE id_partida = ?
                 """;
 
@@ -156,43 +166,38 @@ public class PartidaDaoJDBC implements PartidaDao {
             statement.setString(2, partida.getStatus().name());
             statement.setInt(3, partida.getCiclo());
             statement.setInt(4, partida.getValorInfluencia());
-
-            if (partida.getValorCapital() == null) {
-                statement.setNull(5, Types.INTEGER);
-            } else {
-                statement.setInt(5, partida.getValorCapital());
-            }
-
-            statement.setLong(6, partida.getId());
+            statement.setLong(5, partida.getId());
 
             return statement.executeUpdate() > 0;
         }
     }
 
-    private Partida mapearPartida(ResultSet rs) throws SQLException {
+    private Partida mapearPartida(ResultSet rs)
+            throws SQLException {
 
         StatusPartida status;
 
         try {
-            status = StatusPartida.valueOf(rs.getString("status"));
+            status = StatusPartida.valueOf(
+                    rs.getString("status")
+            );
 
-        } catch (IllegalArgumentException | NullPointerException e) {
+        } catch (IllegalArgumentException |
+                 NullPointerException e) {
+
             throw new SQLException(
-                    "Status inválido cadastrado na partida.", e
+                    "Status inválido cadastrado na partida.",
+                    e
             );
         }
 
-        int capital = rs.getInt("valor_capital");
-        Integer valorCapital = rs.wasNull() ? null : capital;
-
         return new Partida(
-                rs.getInt("id_partida"),
+                rs.getLong("id_partida"),
                 rs.getInt("id_pais_inicial"),
                 rs.getString("nome_empresa"),
                 status,
                 rs.getInt("ciclo"),
-                rs.getInt("valor_influencia"),
-                valorCapital
+                rs.getInt("valor_influencia")
         );
     }
 }

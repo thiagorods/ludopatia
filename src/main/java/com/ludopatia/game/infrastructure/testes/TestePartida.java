@@ -1,4 +1,4 @@
-/*package com.ludopatia.game.infrastructure.testes;
+package com.ludopatia.game.infrastructure.testes;
 
 import com.ludopatia.game.infrastructure.database.ConnectionFactory;
 import com.ludopatia.game.infrastructure.database.DatabaseInitializer;
@@ -22,10 +22,16 @@ public class TestePartida {
             PartidaService service = new PartidaService();
 
             // Brasil possui ID 1 no catálogo.
-            int idPartida = service.criarPartida(
+
+            Partida partidaCriada = service.criarPartida(
                     "Empresa Teste Ludopatia",
                     1
             );
+
+            int idPartida = Math.toIntExact(partidaCriada.getId());
+
+            System.out.println("Partida criada! ID: " + idPartida);
+
 
             System.out.println("Partida criada! ID: " + idPartida);
 
@@ -44,7 +50,6 @@ public class TestePartida {
                 System.out.println("Status: " + partida.getStatus());
                 System.out.println("Ciclo: " + partida.getCiclo());
                 System.out.println("Influência: " + partida.getValorInfluencia());
-                System.out.println("Capital: " + partida.getValorCapital());
 
                 System.out.println("\nTotal de partidas salvas: "
                         + partidaDao.listarTodas().size());
@@ -55,4 +60,4 @@ public class TestePartida {
             e.printStackTrace();
         }
     }
-}*/
+}

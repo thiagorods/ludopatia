@@ -1,3 +1,4 @@
+
 package com.ludopatia.game.infrastructure.database;
 
 import com.ludopatia.game.infrastructure.model.entities.Estrategia;
@@ -17,20 +18,27 @@ public final class EstrategiaSeeder {
 
         String sql = """
                 INSERT INTO estrategia (
-                    id_estrategia, id_tipo, titulo, descricao, icone,
-                    custo_influencia, custo_capital,
-                    valor_exposicao, valor_conversao, valor_retencao,
-                    valor_agravamento, valor_recuperacao,
-                    valor_conscientizacao, valor_expansao
+                    id_estrategia,
+                    id_tipo,
+                    titulo,
+                    descricao,
+                    icone,
+                    custo_influencia,
+                    valor_exposicao,
+                    valor_conversao,
+                    valor_retencao,
+                    valor_agravamento,
+                    valor_recuperacao,
+                    valor_conscientizacao,
+                    valor_expansao
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id_estrategia) DO UPDATE SET
                     id_tipo = excluded.id_tipo,
                     titulo = excluded.titulo,
                     descricao = excluded.descricao,
                     icone = excluded.icone,
                     custo_influencia = excluded.custo_influencia,
-                    custo_capital = excluded.custo_capital,
                     valor_exposicao = excluded.valor_exposicao,
                     valor_conversao = excluded.valor_conversao,
                     valor_retencao = excluded.valor_retencao,
@@ -40,7 +48,7 @@ public final class EstrategiaSeeder {
                     valor_expansao = excluded.valor_expansao
                 """;
 
-        // Ordem dos efeitos em nova():
+        // Ordem dos efeitos:
         // Exposição, Conversão, Retenção, Agravamento,
         // Recuperação e Conscientização.
         //
@@ -178,7 +186,8 @@ public final class EstrategiaSeeder {
                         4, 0, 0, 0, -0.03, 0.02, 0)
         );
 
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
 
             for (Estrategia estrategia : estrategias) {
 
@@ -195,19 +204,13 @@ public final class EstrategiaSeeder {
 
                 statement.setInt(6, estrategia.getCustoInfluencia());
 
-                if (estrategia.getCustoCapital() == null) {
-                    statement.setNull(7, Types.INTEGER);
-                } else {
-                    statement.setInt(7, estrategia.getCustoCapital());
-                }
-
-                statement.setDouble(8, estrategia.getValorExposicao());
-                statement.setDouble(9, estrategia.getValorConversao());
-                statement.setDouble(10, estrategia.getValorRetencao());
-                statement.setDouble(11, estrategia.getValorAgravamento());
-                statement.setDouble(12, estrategia.getValorRecuperacao());
-                statement.setDouble(13, estrategia.getValorConscientizacao());
-                statement.setDouble(14, estrategia.getValorExpansao());
+                statement.setDouble(7, estrategia.getValorExposicao());
+                statement.setDouble(8, estrategia.getValorConversao());
+                statement.setDouble(9, estrategia.getValorRetencao());
+                statement.setDouble(10, estrategia.getValorAgravamento());
+                statement.setDouble(11, estrategia.getValorRecuperacao());
+                statement.setDouble(12, estrategia.getValorConscientizacao());
+                statement.setDouble(13, estrategia.getValorExpansao());
 
                 statement.addBatch();
             }
@@ -234,16 +237,15 @@ public final class EstrategiaSeeder {
                 idTipo,
                 titulo,
                 descricao,
-                null,     // Ícone ainda não definido
+                null,  // Ícone ainda não definido
                 custo,
-                null,     // Capital fora do MVP
                 exposicao,
                 conversao,
                 retencao,
                 agravamento,
                 recuperacao,
                 conscientizacao,
-                0.0       // Efeito de expansão ainda não definido
+                0.0    // Expansão ainda não definida
         );
     }
 }

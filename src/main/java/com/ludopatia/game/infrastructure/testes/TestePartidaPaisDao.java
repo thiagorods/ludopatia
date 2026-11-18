@@ -1,3 +1,4 @@
+
 package com.ludopatia.game.infrastructure.testes;
 
 import com.ludopatia.game.infrastructure.database.ConnectionFactory;
@@ -32,10 +33,14 @@ public class TestePartidaPaisDao {
 
                 try {
                     PaisDao paisDao = new PaisDaoJDBC(connection);
-                    PartidaDao partidaDao = new PartidaDaoJDBC(connection);
+
+                    PartidaDao partidaDao =
+                            new PartidaDaoJDBC(connection);
+
                     PartidaPaisDao partidaPaisDao =
                             new PartidaPaisDaoJDBC(connection);
 
+                    // Brasil
                     int idPais = 1;
 
                     Pais pais = paisDao.buscarPorId(idPais)
@@ -52,11 +57,13 @@ public class TestePartidaPaisDao {
                             "Empresa Teste",
                             StatusPartida.EM_ANDAMENTO,
                             0,
-                            0,
-                            null
+                            0
                     );
 
-                    long idPartida = partidaDao.criar(partida);
+                    // Converte o ID com segurança para int.
+                    int idPartida = Math.toIntExact(
+                            partidaDao.criar(partida)
+                    );
 
                     // Inicializa toda a população no estado neutro.
                     PartidaPais estadoInicial = new PartidaPais(
@@ -73,15 +80,21 @@ public class TestePartidaPaisDao {
 
                     partidaPaisDao.adicionar(estadoInicial);
 
+                    // Recupera o estado inicial.
                     PartidaPais registro =
                             partidaPaisDao.buscarPorPartidaEPais(
-                                    idPartida, idPais
-                            ).orElseThrow();
+                                    idPartida,
+                                    idPais
+                            ).orElseThrow(() -> new SQLException(
+                                    "Estado inicial não encontrado."
+                            ));
 
+                    System.out.println("-----------------------------");
                     System.out.println("País: " + pais.getNome());
+
                     System.out.println(
                             "População neutra inicial: "
-                                    + registro.getNumPopulacao()
+                                    + registro.getNumNaoExpostos()
                     );
 
                     // Simula uma atualização populacional.
@@ -100,14 +113,18 @@ public class TestePartidaPaisDao {
                     boolean atualizado =
                             partidaPaisDao.atualizar(estadoAtualizado);
 
+                    // Consulta novamente para conferir a persistência.
                     PartidaPais resultado =
                             partidaPaisDao.buscarPorPartidaEPais(
-                                    idPartida, idPais
-                            ).orElseThrow();
+                                    idPartida,
+                                    idPais
+                            ).orElseThrow(() -> new SQLException(
+                                    "Estado atualizado não encontrado."
+                            ));
 
                     if (!atualizado ||
                             resultado.getNumExpostos() != 1000 ||
-                            resultado.getNumPopulacao() !=
+                            resultado.getNumNaoExpostos() !=
                                     populacaoTotal - 1000) {
 
                         throw new SQLException(
@@ -121,7 +138,7 @@ public class TestePartidaPaisDao {
 
                     System.out.println(
                             "População neutra atual: "
-                                    + resultado.getNumPopulacao()
+                                    + resultado.getNumNaoExpostos()
                     );
 
                     System.out.println(
@@ -135,13 +152,19 @@ public class TestePartidaPaisDao {
                             ).size()
                     );
 
+                    System.out.println(
+                            "Teste de PartidaPais concluído com sucesso!"
+                    );
+
                 } finally {
-                    // Desfaz todos os dados fictícios.
+
+                    // Desfaz todos os registros temporários.
                     connection.rollback();
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | RuntimeException e) {
+
             System.err.println("Erro no teste de PartidaPais:");
             e.printStackTrace();
         }

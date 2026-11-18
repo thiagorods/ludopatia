@@ -18,7 +18,7 @@ public class EstrategiaDaoJDBC implements EstrategiaDao {
 
     private static final String COLUNAS = """
             id_estrategia, id_tipo, titulo, descricao, icone,
-            custo_influencia, custo_capital,
+            custo_influencia,
             valor_exposicao, valor_conversao, valor_retencao,
             valor_agravamento, valor_recuperacao,
             valor_conscientizacao, valor_expansao
@@ -102,10 +102,6 @@ public class EstrategiaDaoJDBC implements EstrategiaDao {
                     "Estratégia sem custo de Influência cadastrado."
             );
         }
-
-        int valorCapital = rs.getInt("custo_capital");
-        Integer custoCapital = rs.wasNull() ? null : valorCapital;
-
         return new Estrategia(
                 rs.getLong("id_estrategia"),
                 rs.getLong("id_tipo"),
@@ -113,7 +109,6 @@ public class EstrategiaDaoJDBC implements EstrategiaDao {
                 rs.getString("descricao"),
                 rs.getString("icone"),
                 custoInfluencia,
-                custoCapital,
                 rs.getDouble("valor_exposicao"),
                 rs.getDouble("valor_conversao"),
                 rs.getDouble("valor_retencao"),

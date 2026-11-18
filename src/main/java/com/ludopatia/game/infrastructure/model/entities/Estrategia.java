@@ -10,7 +10,6 @@ public class Estrategia {
     private final String icone;
 
     private final int custoInfluencia;
-    private final Integer custoCapital;
 
     private final double valorExposicao;
     private final double valorConversao;
@@ -27,7 +26,6 @@ public class Estrategia {
             String descricao,
             String icone,
             int custoInfluencia,
-            Integer custoCapital,
             double valorExposicao,
             double valorConversao,
             double valorRetencao,
@@ -50,10 +48,6 @@ public class Estrategia {
 
         if (custoInfluencia < 0) {
             throw new IllegalArgumentException("Custo de influência inválido.");
-        }
-
-        if (custoCapital != null && custoCapital < 0) {
-            throw new IllegalArgumentException("Custo de capital inválido.");
         }
 
         double[] efeitos = {
@@ -80,7 +74,6 @@ public class Estrategia {
         this.descricao = descricao;
         this.icone = icone;
         this.custoInfluencia = custoInfluencia;
-        this.custoCapital = custoCapital;
         this.valorExposicao = valorExposicao;
         this.valorConversao = valorConversao;
         this.valorRetencao = valorRetencao;
@@ -101,8 +94,6 @@ public class Estrategia {
     public String getIcone() { return icone; }
 
     public int getCustoInfluencia() { return custoInfluencia; }
-
-    public Integer getCustoCapital() { return custoCapital; }
 
     public double getValorExposicao() { return valorExposicao; }
 

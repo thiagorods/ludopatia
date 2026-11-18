@@ -1,12 +1,12 @@
+
 package com.ludopatia.game.infrastructure.model.entities;
 
 public class PartidaPais {
 
-    //Modificar para int
-    private final long idPartida;
+    private final int idPartida;
     private final int idPais;
 
-    private final long numPopulacao;
+    private final long numNaoExpostos;
     private final long numExpostos;
     private final long numJogadores;
     private final long numJogadoresRecorrentes;
@@ -16,9 +16,9 @@ public class PartidaPais {
     private final Double valorReacaoPais;
 
     public PartidaPais(
-            long idPartida,
+            int idPartida,
             int idPais,
-            long numPopulacao,
+            long numNaoExpostos,
             long numExpostos,
             long numJogadores,
             long numJogadoresRecorrentes,
@@ -32,7 +32,7 @@ public class PartidaPais {
             );
         }
 
-        if (numPopulacao < 0 ||
+        if (numNaoExpostos < 0 ||
                 numExpostos < 0 ||
                 numJogadores < 0 ||
                 numJogadoresRecorrentes < 0 ||
@@ -54,7 +54,7 @@ public class PartidaPais {
 
         this.idPartida = idPartida;
         this.idPais = idPais;
-        this.numPopulacao = numPopulacao;
+        this.numNaoExpostos = numNaoExpostos;
         this.numExpostos = numExpostos;
         this.numJogadores = numJogadores;
         this.numJogadoresRecorrentes = numJogadoresRecorrentes;
@@ -71,8 +71,8 @@ public class PartidaPais {
         return idPais;
     }
 
-    public long getNumPopulacao() {
-        return numPopulacao;
+    public long getNumNaoExpostos() {
+        return numNaoExpostos;
     }
 
     public long getNumExpostos() {

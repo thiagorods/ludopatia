@@ -30,17 +30,17 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
 
         String sql = """
                 INSERT INTO partida_pais (
-                    id_partida,
-                    id_pais,
-                    num_populacao,
-                    num_expostos,
-                    num_jogadores,
-                    num_jogadores_recorrentes,
-                    num_jogadores_em_risco,
-                    num_recuperados,
-                    valor_reacao_pais
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                      id_partida,
+                      id_pais,
+                      num_nao_expostos,
+                      num_expostos,
+                      num_jogadores,
+                      num_jogadores_recorrentes,
+                      num_jogadores_em_risco,
+                      num_recuperados,
+                      valor_reacao_pais
+                  )
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement statement =
@@ -49,7 +49,7 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
             statement.setLong(1, partidaPais.getIdPartida());
             statement.setInt(2, partidaPais.getIdPais());
 
-            statement.setLong(3, partidaPais.getNumPopulacao());
+            statement.setLong(3, partidaPais.getNumNaoExpostos());
             statement.setLong(4, partidaPais.getNumExpostos());
             statement.setLong(5, partidaPais.getNumJogadores());
             statement.setLong(6, partidaPais.getNumJogadoresRecorrentes());
@@ -127,21 +127,21 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
 
         String sql = """
                 UPDATE partida_pais
-                SET num_populacao = ?,
-                    num_expostos = ?,
-                    num_jogadores = ?,
-                    num_jogadores_recorrentes = ?,
-                    num_jogadores_em_risco = ?,
-                    num_recuperados = ?,
-                    valor_reacao_pais = ?
-                WHERE id_partida = ?
-                  AND id_pais = ?
+                 SET num_nao_expostos = ?,
+                     num_expostos = ?,
+                     num_jogadores = ?,
+                     num_jogadores_recorrentes = ?,
+                     num_jogadores_em_risco = ?,
+                     num_recuperados = ?,
+                     valor_reacao_pais = ?
+                 WHERE id_partida = ?
+                   AND id_pais = ?
                 """;
 
         try (PreparedStatement statement =
                      connection.prepareStatement(sql)) {
 
-            statement.setLong(1, partidaPais.getNumPopulacao());
+            statement.setLong(1, partidaPais.getNumNaoExpostos());
             statement.setLong(2, partidaPais.getNumExpostos());
             statement.setLong(3, partidaPais.getNumJogadores());
             statement.setLong(4, partidaPais.getNumJogadoresRecorrentes());
@@ -176,9 +176,9 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
         Double valorReacaoPais = rs.wasNull() ? null : reacao;
 
         return new PartidaPais(
-                rs.getLong("id_partida"),
+                rs.getInt("id_partida"),
                 rs.getInt("id_pais"),
-                rs.getLong("num_populacao"),
+                rs.getLong("num_nao_expostos"),
                 rs.getLong("num_expostos"),
                 rs.getLong("num_jogadores"),
                 rs.getLong("num_jogadores_recorrentes"),

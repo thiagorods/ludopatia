@@ -1,3 +1,4 @@
+
 package com.ludopatia.game.infrastructure.testes;
 
 import com.ludopatia.game.infrastructure.database.ConnectionFactory;
@@ -23,7 +24,8 @@ public class TestePartidaEstrategiaDao {
         try {
             DatabaseInitializer.inicializar();
 
-            try (Connection connection = ConnectionFactory.getConnection()) {
+            try (Connection connection =
+                         ConnectionFactory.getConnection()) {
 
                 connection.setAutoCommit(false);
 
@@ -35,17 +37,17 @@ public class TestePartidaEstrategiaDao {
                             new PartidaEstrategiaDaoJDBC(connection);
 
                     // Cria uma partida temporária.
+                    // Agora sem o atributo Capital.
                     Partida partida = new Partida(
                             0L,
                             1,
                             "Empresa Teste",
                             StatusPartida.EM_ANDAMENTO,
                             0,
-                            10,
-                            null
+                            10
                     );
 
-                    long idPartida = partidaDao.criar(partida);
+                    int idPartida = partidaDao.criar(partida);
 
                     // IDs 1 e 2 são estratégias do catálogo.
                     estrategiaDao.adicionar(
@@ -56,36 +58,67 @@ public class TestePartidaEstrategiaDao {
                             new PartidaEstrategia(idPartida, 2L)
                     );
 
+                    int quantidade = estrategiaDao
+                            .listarPorPartida(idPartida)
+                            .size();
+
                     System.out.println(
-                            "Estratégias registradas: " +
-                                    estrategiaDao.listarPorPartida(idPartida).size()
+                            "Estratégias registradas: " + quantidade
+                    );
+
+                    boolean existe = estrategiaDao.existe(
+                            idPartida,
+                            1L
                     );
 
                     System.out.println(
-                            "Estratégia 1 existe: " +
-                                    estrategiaDao.existe(idPartida, 1L)
+                            "Estratégia 1 existe: " + existe
                     );
 
-                    boolean removida =
-                            estrategiaDao.remover(idPartida, 2L);
+                    boolean removida = estrategiaDao.remover(
+                            idPartida,
+                            2L
+                    );
 
                     System.out.println(
                             "Estratégia 2 removida: " + removida
                     );
 
+                    int restantes = estrategiaDao
+                            .listarPorPartida(idPartida)
+                            .size();
+
                     System.out.println(
-                            "Estratégias restantes: " +
-                                    estrategiaDao.listarPorPartida(idPartida).size()
+                            "Estratégias restantes: " + restantes
+                    );
+
+                    // Verifica os resultados do teste.
+                    if (quantidade != 2 ||
+                            !existe ||
+                            !removida ||
+                            restantes != 1) {
+
+                        throw new IllegalStateException(
+                                "Falha no teste de PartidaEstrategia."
+                        );
+                    }
+
+                    System.out.println(
+                            "Teste concluído com sucesso!"
                     );
 
                 } finally {
-                    // Desfaz os dados temporários do teste.
+                    // Desfaz todos os dados temporários.
                     connection.rollback();
                 }
             }
 
-        } catch (SQLException e) {
-            System.err.println("Erro no teste:");
+        } catch (SQLException | RuntimeException e) {
+
+            System.err.println(
+                    "Erro no teste de PartidaEstrategia:"
+            );
+
             e.printStackTrace();
         }
     }

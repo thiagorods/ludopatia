@@ -1,4 +1,7 @@
+
 package com.ludopatia.game.infrastructure.model.entities;
+
+import java.util.Objects;
 
 public class Partida {
 
@@ -10,7 +13,6 @@ public class Partida {
 
     private final int ciclo;
     private final int valorInfluencia;
-    private final Integer valorCapital;
 
     public Partida(
             long id,
@@ -18,16 +20,18 @@ public class Partida {
             String nomeEmpresa,
             StatusPartida status,
             int ciclo,
-            int valorInfluencia,
-            Integer valorCapital) {
+            int valorInfluencia) {
 
-        // O ID 0 representa uma partida ainda não salva.
         if (id < 0) {
-            throw new IllegalArgumentException("ID da partida inválido.");
+            throw new IllegalArgumentException(
+                    "ID da partida inválido."
+            );
         }
 
         if (idPaisInicial <= 0) {
-            throw new IllegalArgumentException("ID do país inválido.");
+            throw new IllegalArgumentException(
+                    "ID do país inválido."
+            );
         }
 
         if (nomeEmpresa == null || nomeEmpresa.isBlank()) {
@@ -36,12 +40,10 @@ public class Partida {
             );
         }
 
-        if (status == null) {
-            throw new IllegalArgumentException("Status inválido.");
-        }
-
         if (ciclo < 0) {
-            throw new IllegalArgumentException("Ciclo inválido.");
+            throw new IllegalArgumentException(
+                    "O ciclo não pode ser negativo."
+            );
         }
 
         if (valorInfluencia < 0) {
@@ -50,19 +52,12 @@ public class Partida {
             );
         }
 
-        if (valorCapital != null && valorCapital < 0) {
-            throw new IllegalArgumentException(
-                    "O Capital não pode ser negativo."
-            );
-        }
-
         this.id = id;
         this.idPaisInicial = idPaisInicial;
         this.nomeEmpresa = nomeEmpresa;
-        this.status = status;
+        this.status = Objects.requireNonNull(status);
         this.ciclo = ciclo;
         this.valorInfluencia = valorInfluencia;
-        this.valorCapital = valorCapital;
     }
 
     public long getId() {
@@ -87,9 +82,5 @@ public class Partida {
 
     public int getValorInfluencia() {
         return valorInfluencia;
-    }
-
-    public Integer getValorCapital() {
-        return valorCapital;
     }
 }

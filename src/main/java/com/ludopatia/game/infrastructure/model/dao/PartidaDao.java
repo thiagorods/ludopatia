@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface PartidaDao {
 
-    long criar(Partida partida) throws SQLException;
+    int criar(Partida partida) throws SQLException;
 
     Optional<Partida> buscarPorId(long id) throws SQLException;
 
