@@ -1,3 +1,4 @@
+
 package com.ludopatia.game.infrastructure.model.dao.impl;
 
 import com.ludopatia.game.infrastructure.model.dao.PartidaPaisDao;
@@ -30,17 +31,18 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
 
         String sql = """
                 INSERT INTO partida_pais (
-                      id_partida,
-                      id_pais,
-                      num_nao_expostos,
-                      num_expostos,
-                      num_jogadores,
-                      num_jogadores_recorrentes,
-                      num_jogadores_em_risco,
-                      num_recuperados,
-                      valor_reacao_pais
-                  )
-                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    id_partida,
+                    id_pais,
+                    num_nao_expostos,
+                    num_expostos,
+                    num_jogadores,
+                    num_jogadores_recorrentes,
+                    num_jogadores_em_risco,
+                    num_jogadores_em_falencia,
+                    num_recuperados,
+                    valor_reacao_pais
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement statement =
@@ -54,9 +56,17 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
             statement.setLong(5, partidaPais.getNumJogadores());
             statement.setLong(6, partidaPais.getNumJogadoresRecorrentes());
             statement.setLong(7, partidaPais.getNumJogadoresEmRisco());
-            statement.setLong(8, partidaPais.getNumRecuperados());
 
-            definirReacao(statement, 9, partidaPais.getValorReacaoPais());
+            // NOVO: jogadores em falência.
+            statement.setLong(8, partidaPais.getNumJogadoresEmFalencia());
+
+            statement.setLong(9, partidaPais.getNumRecuperados());
+
+            definirReacao(
+                    statement,
+                    10,
+                    partidaPais.getValorReacaoPais()
+            );
 
             statement.executeUpdate();
         }
@@ -127,15 +137,16 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
 
         String sql = """
                 UPDATE partida_pais
-                 SET num_nao_expostos = ?,
-                     num_expostos = ?,
-                     num_jogadores = ?,
-                     num_jogadores_recorrentes = ?,
-                     num_jogadores_em_risco = ?,
-                     num_recuperados = ?,
-                     valor_reacao_pais = ?
-                 WHERE id_partida = ?
-                   AND id_pais = ?
+                SET num_nao_expostos = ?,
+                    num_expostos = ?,
+                    num_jogadores = ?,
+                    num_jogadores_recorrentes = ?,
+                    num_jogadores_em_risco = ?,
+                    num_jogadores_em_falencia = ?,
+                    num_recuperados = ?,
+                    valor_reacao_pais = ?
+                WHERE id_partida = ?
+                  AND id_pais = ?
                 """;
 
         try (PreparedStatement statement =
@@ -146,12 +157,20 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
             statement.setLong(3, partidaPais.getNumJogadores());
             statement.setLong(4, partidaPais.getNumJogadoresRecorrentes());
             statement.setLong(5, partidaPais.getNumJogadoresEmRisco());
-            statement.setLong(6, partidaPais.getNumRecuperados());
 
-            definirReacao(statement, 7, partidaPais.getValorReacaoPais());
+            // NOVO: atualiza jogadores em falência.
+            statement.setLong(6, partidaPais.getNumJogadoresEmFalencia());
 
-            statement.setLong(8, partidaPais.getIdPartida());
-            statement.setInt(9, partidaPais.getIdPais());
+            statement.setLong(7, partidaPais.getNumRecuperados());
+
+            definirReacao(
+                    statement,
+                    8,
+                    partidaPais.getValorReacaoPais()
+            );
+
+            statement.setLong(9, partidaPais.getIdPartida());
+            statement.setInt(10, partidaPais.getIdPais());
 
             return statement.executeUpdate() > 0;
         }
@@ -183,6 +202,10 @@ public class PartidaPaisDaoJDBC implements PartidaPaisDao {
                 rs.getLong("num_jogadores"),
                 rs.getLong("num_jogadores_recorrentes"),
                 rs.getLong("num_jogadores_em_risco"),
+
+                // NOVO: recupera a população em falência.
+                rs.getLong("num_jogadores_em_falencia"),
+
                 rs.getLong("num_recuperados"),
                 valorReacaoPais
         );

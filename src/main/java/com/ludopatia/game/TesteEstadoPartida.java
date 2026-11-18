@@ -23,6 +23,11 @@ public class TesteEstadoPartida {
 
         int idPartida = 0;
 
+        // Valores utilizados na simulação.
+        final long PESSOAS_MOVIMENTADAS = 1000;
+        final long NOVOS_EXPOSTOS = 975;
+        final long NOVOS_FALIDOS = 25;
+
         try {
             DatabaseInitializer.inicializar();
 
@@ -46,14 +51,13 @@ public class TesteEstadoPartida {
 
             Partida partida = inicial.getPartida();
 
-            // Verifica se todos os países foram inicializados.
             if (inicial.getPaises().size() != 10) {
                 throw new IllegalStateException(
                         "A partida deveria iniciar com 10 países."
                 );
             }
 
-            // 3. Localiza o país inicialmente escolhido.
+            // 3. Localiza o país inicial.
             PartidaPais paisInicial = inicial.getPaises()
                     .stream()
                     .filter(pais ->
@@ -67,9 +71,19 @@ public class TesteEstadoPartida {
             long populacaoInicial =
                     paisInicial.getNumNaoExpostos();
 
-            if (populacaoInicial < 1000) {
+            long falidosInicial =
+                    paisInicial.getNumJogadoresEmFalencia();
+
+            if (populacaoInicial < PESSOAS_MOVIMENTADAS) {
                 throw new IllegalStateException(
                         "População insuficiente para o teste."
+                );
+            }
+
+            if (NOVOS_EXPOSTOS + NOVOS_FALIDOS
+                    != PESSOAS_MOVIMENTADAS) {
+                throw new IllegalStateException(
+                        "A distribuição populacional está incorreta."
                 );
             }
 
@@ -82,27 +96,53 @@ public class TesteEstadoPartida {
                             + inicial.getPaises().size()
             );
 
+            System.out.println(
+                    "Jogadores em falência inicialmente: "
+                            + falidosInicial
+            );
+
             // 4. Copia os estados dos 10 países.
             List<PartidaPais> paisesAtualizados =
                     new ArrayList<>(inicial.getPaises());
 
-            // Simula uma alteração no país inicial:
-            // 1000 pessoas deixam o estado "não expostos"
-            // e passam para o estado "expostos".
+            // Simulação:
+            // 1000 pessoas saem do grupo não exposto.
+            // 975 ficam no grupo exposto.
+            // 25 ficam no grupo de jogadores em falência.
+            //
+            // Este é apenas um cenário fictício para testar
+            // o salvamento do novo atributo.
+
             PartidaPais estadoPaisAtualizado = new PartidaPais(
                     idPartida,
                     paisInicial.getIdPais(),
-                    populacaoInicial - 1000,
-                    paisInicial.getNumExpostos() + 1000,
+
+                    // Não expostos.
+                    populacaoInicial - PESSOAS_MOVIMENTADAS,
+
+                    // Expostos.
+                    paisInicial.getNumExpostos() + NOVOS_EXPOSTOS,
+
+                    // Jogadores.
                     paisInicial.getNumJogadores(),
+
+                    // Jogadores recorrentes.
                     paisInicial.getNumJogadoresRecorrentes(),
+
+                    // Jogadores em risco.
                     paisInicial.getNumJogadoresEmRisco(),
+
+                    // NOVO: jogadores em falência.
+                    falidosInicial + NOVOS_FALIDOS,
+
+                    // Recuperados.
                     paisInicial.getNumRecuperados(),
+
+                    // Reação do país.
                     paisInicial.getValorReacaoPais()
             );
 
-            // Substitui apenas o país escolhido.
-            // Os outros nove permanecem inalterados.
+            // Substitui somente o Brasil.
             paisesAtualizados.replaceAll(pais ->
                     pais.getIdPais() == paisInicial.getIdPais()
                             ? estadoPaisAtualizado
@@ -119,7 +159,7 @@ public class TesteEstadoPartida {
                     partida.getValorInfluencia()
             );
 
-            // 6. Monta o estado completo para salvar.
+            // 6. Monta o estado completo.
             EstadoPartida novoEstado = new EstadoPartida(
                     partidaAtualizada,
                     paisesAtualizados,
@@ -128,14 +168,11 @@ public class TesteEstadoPartida {
                     inicial.getMarcosInfluencia()
             );
 
-            // 7. Salva o estado completo.
+            // 7. Salva duas vezes para testar a persistência.
+            service.salvarPartida(novoEstado);
             service.salvarPartida(novoEstado);
 
-            // Repete o salvamento para verificar
-            // se os registros não são duplicados.
-            service.salvarPartida(novoEstado);
-
-            // 8. Recupera novamente os dados do SQLite.
+            // 8. Recupera o estado do SQLite.
             EstadoPartida recuperado =
                     service.recuperarPartida(idPartida);
 
@@ -176,27 +213,31 @@ public class TesteEstadoPartida {
                             + recuperado.getMarcosInfluencia().size()
             );
 
-            // Verifica se os 10 países foram recuperados.
             if (recuperado.getPaises().size() != 10) {
                 throw new IllegalStateException(
                         "A recuperação deveria retornar 10 países."
                 );
             }
 
-            // 9. Localiza novamente o país inicial.
+            // 9. Recupera o estado populacional do Brasil.
             PartidaPais paisRecuperado = recuperado.getPaises()
                     .stream()
                     .filter(pais ->
                             pais.getIdPais()
-                                    == recuperado.getPartida().getIdPaisInicial()
+                                    == recuperado.getPartida()
+                                    .getIdPaisInicial()
                     )
                     .findFirst()
                     .orElseThrow(() -> new IllegalStateException(
                             "O país inicial não foi recuperado."
                     ));
 
+            System.out.println("-----------------------------");
+            System.out.println("ESTADOS POPULACIONAIS DO BRASIL");
+            System.out.println("-----------------------------");
+
             System.out.println(
-                    "População não exposta: "
+                    "Não expostos: "
                             + paisRecuperado.getNumNaoExpostos()
             );
 
@@ -205,26 +246,54 @@ public class TesteEstadoPartida {
                             + paisRecuperado.getNumExpostos()
             );
 
-            // 10. Valida os valores recuperados.
+            System.out.println(
+                    "Jogadores: "
+                            + paisRecuperado.getNumJogadores()
+            );
+
+            System.out.println(
+                    "Jogadores recorrentes: "
+                            + paisRecuperado.getNumJogadoresRecorrentes()
+            );
+
+            System.out.println(
+                    "Jogadores em risco: "
+                            + paisRecuperado.getNumJogadoresEmRisco()
+            );
+
+            // NOVO: mostra o atributo recuperado do banco.
+            System.out.println(
+                    "Jogadores em falência: "
+                            + paisRecuperado.getNumJogadoresEmFalencia()
+            );
+
+            System.out.println(
+                    "Recuperados: "
+                            + paisRecuperado.getNumRecuperados()
+            );
+
+            // 10. Valida todos os valores modificados.
             if (recuperado.getPartida().getCiclo() != 1 ||
                     recuperado.getMarcosInfluencia().size() != 12 ||
                     recuperado.getPartida().getValorInfluencia()
                             != partidaAtualizada.getValorInfluencia() ||
                     paisRecuperado.getNumNaoExpostos()
-                            != populacaoInicial - 1000 ||
+                            != populacaoInicial - PESSOAS_MOVIMENTADAS ||
                     paisRecuperado.getNumExpostos()
-                            != paisInicial.getNumExpostos() + 1000) {
+                            != paisInicial.getNumExpostos() + NOVOS_EXPOSTOS ||
+                    paisRecuperado.getNumJogadoresEmFalencia()
+                            != falidosInicial + NOVOS_FALIDOS) {
 
                 throw new IllegalStateException(
                         "Falha ao salvar ou recuperar a partida."
                 );
             }
 
-            // Verifica se os outros nove países
-            // não tiveram suas populações modificadas.
+            // 11. Verifica se os outros nove países não mudaram.
             for (PartidaPais paisOriginal : inicial.getPaises()) {
 
-                if (paisOriginal.getIdPais() == paisInicial.getIdPais()) {
+                if (paisOriginal.getIdPais()
+                        == paisInicial.getIdPais()) {
                     continue;
                 }
 
@@ -237,10 +306,12 @@ public class TesteEstadoPartida {
                         .orElseThrow();
 
                 if (paisSalvo.getNumNaoExpostos()
-                        != paisOriginal.getNumNaoExpostos()) {
+                        != paisOriginal.getNumNaoExpostos() ||
+                        paisSalvo.getNumJogadoresEmFalencia()
+                                != paisOriginal.getNumJogadoresEmFalencia()) {
 
                     throw new IllegalStateException(
-                            "A população de outro país foi alterada."
+                            "Outro país foi alterado incorretamente."
                     );
                 }
             }
@@ -250,7 +321,11 @@ public class TesteEstadoPartida {
                     "Salvamento e recuperação funcionando!"
             );
 
-            // 11. Testa o novo status EM_FALENCIA.
+            System.out.println(
+                    "Persistência dos jogadores em falência: OK!"
+            );
+
+            // 12. Testa o status da partida EM_FALENCIA.
             Partida partidaEmFalencia = new Partida(
                     recuperado.getPartida().getId(),
                     recuperado.getPartida().getIdPaisInicial(),
@@ -277,13 +352,39 @@ public class TesteEstadoPartida {
                     != StatusPartida.EM_FALENCIA) {
 
                 throw new IllegalStateException(
-                        "Falha ao salvar o estado EM_FALENCIA."
+                        "Falha ao salvar o status EM_FALENCIA."
+                );
+            }
+
+            // Confere se o novo estado populacional
+            // continua salvo mesmo após mudar o status.
+            PartidaPais paisAposFalencia =
+                    recuperadoFalencia.getPaises()
+                            .stream()
+                            .filter(p ->
+                                    p.getIdPais()
+                                            == partida.getIdPaisInicial()
+                            )
+                            .findFirst()
+                            .orElseThrow();
+
+            if (paisAposFalencia.getNumJogadoresEmFalencia()
+                    != falidosInicial + NOVOS_FALIDOS) {
+
+                throw new IllegalStateException(
+                        "A quantidade de jogadores em falência "
+                                + "foi alterada inesperadamente."
                 );
             }
 
             System.out.println(
                     "Status recuperado: "
                             + recuperadoFalencia.getPartida().getStatus()
+            );
+
+            System.out.println(
+                    "Jogadores em falência após salvar status: "
+                            + paisAposFalencia.getNumJogadoresEmFalencia()
             );
 
             System.out.println("-----------------------------");
@@ -301,9 +402,8 @@ public class TesteEstadoPartida {
 
         } finally {
 
-            // Remove somente a partida temporária criada.
+            // Remove apenas a partida temporária.
             if (idPartida > 0) {
-
                 try {
                     removerPartidaTeste(idPartida);
 
@@ -328,7 +428,6 @@ public class TesteEstadoPartida {
             connection.setAutoCommit(false);
 
             try {
-                // Remove primeiro os registros dependentes.
                 List<String> tabelas = List.of(
                         "partida_marco",
                         "partida_noticias",

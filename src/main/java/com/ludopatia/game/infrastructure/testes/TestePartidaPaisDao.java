@@ -75,6 +75,7 @@ public class TestePartidaPaisDao {
                             0,
                             0,
                             0,
+                            0,
                             null
                     );
 
@@ -103,6 +104,7 @@ public class TestePartidaPaisDao {
                             idPais,
                             populacaoTotal - 1000,
                             1000,
+                            0,
                             0,
                             0,
                             0,

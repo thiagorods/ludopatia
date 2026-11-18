@@ -229,6 +229,9 @@ public final class DatabaseInitializer {
 
                     num_recuperados INTEGER NOT NULL DEFAULT 0
                         CHECK (num_recuperados >= 0),
+                    
+                    num_jogadores_em_falencia INTEGER NOT NULL DEFAULT 0
+                        CHECK (num_jogadores_em_falencia >= 0),
 
                     valor_reacao_pais REAL,
 

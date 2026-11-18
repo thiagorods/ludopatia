@@ -11,6 +11,7 @@ public class PartidaPais {
     private final long numJogadores;
     private final long numJogadoresRecorrentes;
     private final long numJogadoresEmRisco;
+    private final long numJogadoresEmFalencia;
     private final long numRecuperados;
 
     private final Double valorReacaoPais;
@@ -23,6 +24,7 @@ public class PartidaPais {
             long numJogadores,
             long numJogadoresRecorrentes,
             long numJogadoresEmRisco,
+            long numJogadoresEmFalencia,
             long numRecuperados,
             Double valorReacaoPais) {
 
@@ -37,6 +39,7 @@ public class PartidaPais {
                 numJogadores < 0 ||
                 numJogadoresRecorrentes < 0 ||
                 numJogadoresEmRisco < 0 ||
+                numJogadoresEmFalencia < 0 ||
                 numRecuperados < 0) {
 
             throw new IllegalArgumentException(
@@ -59,6 +62,7 @@ public class PartidaPais {
         this.numJogadores = numJogadores;
         this.numJogadoresRecorrentes = numJogadoresRecorrentes;
         this.numJogadoresEmRisco = numJogadoresEmRisco;
+        this.numJogadoresEmFalencia = numJogadoresEmFalencia;
         this.numRecuperados = numRecuperados;
         this.valorReacaoPais = valorReacaoPais;
     }
@@ -89,6 +93,10 @@ public class PartidaPais {
 
     public long getNumJogadoresEmRisco() {
         return numJogadoresEmRisco;
+    }
+
+    public long getNumJogadoresEmFalencia() {
+        return numJogadoresEmFalencia;
     }
 
     public long getNumRecuperados() {

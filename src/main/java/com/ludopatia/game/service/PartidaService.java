@@ -93,6 +93,7 @@ public class PartidaService {
                             0,
                             0,
                             0,
+                            0,
                             null
                     );
 
