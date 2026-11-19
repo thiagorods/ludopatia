@@ -1,16 +1,27 @@
 package com.ludopatia.game.infrastructure.model.entities;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 public class EstadoPartida {
 
-    private final Partida partida;
-    private final List<PartidaPais> paises;
-    private final List<PartidaEstrategia> estrategias;
-    private final List<PartidaNoticia> noticias;
-    private final List<EstadoMarco> marcosInfluencia;
+    private Partida partida;
+    private List<PartidaPais> paises;
+    private List<PartidaEstrategia> estrategias;
+    private List<PartidaNoticia> noticias;
+    private List<EstadoMarco> marcosInfluencia;
 
+    // Construtor vazio
+    public EstadoPartida() {
+        this.paises = new ArrayList<>();
+        this.estrategias = new ArrayList<>();
+        this.noticias = new ArrayList<>();
+        this.marcosInfluencia = new ArrayList<>();
+    }
+
+    // Construtor completo
     public EstadoPartida(
             Partida partida,
             List<PartidaPais> paises,
@@ -18,42 +29,188 @@ public class EstadoPartida {
             List<PartidaNoticia> noticias,
             List<EstadoMarco> marcosInfluencia) {
 
-        this.partida = Objects.requireNonNull(partida);
+        this();
 
-        this.paises = List.copyOf(
-                Objects.requireNonNull(paises)
-        );
-
-        this.estrategias = List.copyOf(
-                Objects.requireNonNull(estrategias)
-        );
-
-        this.noticias = List.copyOf(
-                Objects.requireNonNull(noticias)
-        );
-
-        this.marcosInfluencia = List.copyOf(
-                Objects.requireNonNull(marcosInfluencia)
-        );
+        this.partida = partida;
+        setPaises(paises);
+        setEstrategias(estrategias);
+        setNoticias(noticias);
+        setMarcosInfluencia(marcosInfluencia);
     }
+
+    // Getters
 
     public Partida getPartida() {
         return partida;
     }
 
     public List<PartidaPais> getPaises() {
-        return paises;
+        return Collections.unmodifiableList(paises);
     }
 
     public List<PartidaEstrategia> getEstrategias() {
-        return estrategias;
+        return Collections.unmodifiableList(estrategias);
     }
 
     public List<PartidaNoticia> getNoticias() {
-        return noticias;
+        return Collections.unmodifiableList(noticias);
     }
 
     public List<EstadoMarco> getMarcosInfluencia() {
-        return marcosInfluencia;
+        return Collections.unmodifiableList(marcosInfluencia);
     }
+
+    // Setters
+
+    public void setPartida(Partida partida) {
+        this.partida = partida;
+    }
+
+    public void setPaises(List<PartidaPais> paises) {
+        this.paises = copiarLista(paises);
+    }
+
+    public void setEstrategias(List<PartidaEstrategia> estrategias) {
+        this.estrategias = copiarLista(estrategias);
+    }
+
+    public void setNoticias(List<PartidaNoticia> noticias) {
+        this.noticias = copiarLista(noticias);
+    }
+
+    public void setMarcosInfluencia(List<EstadoMarco> marcosInfluencia) {
+        this.marcosInfluencia = copiarLista(marcosInfluencia);
+    }
+
+    // Métodos auxiliares para gerenciamento das listas
+
+    private <T> List<T> copiarLista(List<T> lista) {
+        return lista == null ? new ArrayList<>() : new ArrayList<>(lista);
+    }
+
+    // Países
+
+    public void adicionarPais(PartidaPais pais) {
+        adicionarElemento(paises, pais);
+    }
+
+    public void removerPais(PartidaPais pais) {
+        paises.remove(pais);
+    }
+
+    // Estratégias
+
+    public void adicionarEstrategia(PartidaEstrategia estrategia) {
+        adicionarElemento(estrategias, estrategia);
+    }
+
+    public void removerEstrategia(PartidaEstrategia estrategia) {
+        estrategias.remove(estrategia);
+    }
+
+    // Notícias
+
+    public void adicionarNoticia(PartidaNoticia noticia) {
+        adicionarElemento(noticias, noticia);
+    }
+
+    public void removerNoticia(PartidaNoticia noticia) {
+        noticias.remove(noticia);
+    }
+
+    // Marcos de influência
+
+    public void adicionarMarcoInfluencia(EstadoMarco marco) {
+        adicionarElemento(marcosInfluencia, marco);
+    }
+
+    public void removerMarcoInfluencia(EstadoMarco marco) {
+        marcosInfluencia.remove(marco);
+    }
+
+    // Método genérico para inclusão de elementos
+    private <T> void adicionarElemento(List<T> lista, T elemento) {
+        Objects.requireNonNull(elemento, "O elemento não pode ser nulo.");
+
+        if (!lista.contains(elemento)) {
+            lista.add(elemento);
+        }
+    }
+
+    // Limpeza das coleções
+
+    public void limparPaises() {
+        paises.clear();
+    }
+
+    public void limparEstrategias() {
+        estrategias.clear();
+    }
+
+    public void limparNoticias() {
+        noticias.clear();
+    }
+
+    public void limparMarcosInfluencia() {
+        marcosInfluencia.clear();
+    }
+
+    // Limpa todos os dados associados à partida
+    public void limparEstado() {
+        paises.clear();
+        estrategias.clear();
+        noticias.clear();
+        marcosInfluencia.clear();
+    }
+
+    // Indicadores População
+
+    public long getNumApostadores() {
+        return getNumJogadores()
+                + getNumJogadoresRecorrentes()
+                + getNumJogadoresEmRisco();
+    }
+
+    public long getNumJogadores() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumJogadores)
+                .sum();
+    }
+
+    public long getNumJogadoresRecorrentes() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumJogadoresRecorrentes)
+                .sum();
+    }
+
+    public long getNumJogadoresEmRisco() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumJogadoresEmRisco)
+                .sum();
+    }
+
+    public long getNumPessoasExpostas() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumExpostos)
+                .sum();
+    }
+
+    public long getNumRecuperados() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumRecuperados)
+                .sum();
+    }
+
+    public long getNumNaoExpostos() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getNumNaoExpostos)
+                .sum();
+    }
+
+/*    public long getPopulacaoTotal() {
+        return paises.stream()
+                .mapToLong(PartidaPais::getPopulacaoTotal)
+                .sum();
+    }
+*/
 }

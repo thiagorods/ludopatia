@@ -1,0 +1,192 @@
+/* =========================================
+   TELA DE ESTRATÉGIAS
+   Cores por tipo de estratégia (id do tipo): 1 Publicidade, 2 Plataforma, 3 Resistência.
+   Cada classe .strategy-type-N define variáveis usadas por abas, nós e ligações.
+   ========================================= */
+
+.strategy-type-1 {
+    -tipo-cor: #E0453A;
+    -tipo-brilho: #FF414B;
+    -tipo-borda: #B80D17;
+    -tipo-fundo: #2A1217;
+}
+
+.strategy-type-2 {
+    -tipo-cor: #D4A62A;
+    -tipo-brilho: #F2C230;
+    -tipo-borda: #8A6A12;
+    -tipo-fundo: #2A2410;
+}
+
+.strategy-type-3 {
+    -tipo-cor: #3FB950;
+    -tipo-brilho: #5AD06A;
+    -tipo-borda: #1E6B2B;
+    -tipo-fundo: #10291A;
+}
+
+/* =========================================
+   PAINEL
+   ========================================= */
+
+.strategies-panel {
+    -fx-padding: 20px;
+    -fx-spacing: 14px;
+
+    -fx-background-color: rgba(38, 21, 26, 0.97);
+    -fx-background-radius: 5px;
+    -fx-border-color: #3A2429;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+
+.strategies-heading {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 12px;
+}
+
+.strategies-accent {
+    -fx-pref-width: 3px;
+    -fx-min-width: 3px;
+    -fx-max-width: 3px;
+    -fx-pref-height: 24px;
+    -fx-min-height: 24px;
+    -fx-max-height: 24px;
+
+    -fx-background-color: #FF414B;
+}
+
+.strategies-title {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   ABAS (uma por tipo de estratégia)
+   ========================================= */
+
+.strategy-tabs {
+    -fx-spacing: 0;
+}
+
+.strategy-tab {
+    -fx-pref-height: 46px;
+    -fx-min-height: 46px;
+
+    -fx-background-color: #06161C;
+    -fx-background-radius: 0;
+    -fx-border-color: #14303A;
+    -fx-border-width: 1px;
+    -fx-border-radius: 0;
+
+    -fx-text-fill: -tipo-cor;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.strategy-tab:hover {
+    -fx-background-color: #0A2029;
+}
+
+.strategy-tab:selected {
+    -fx-background-color: -tipo-fundo;
+    -fx-border-color: -tipo-borda;
+    -fx-text-fill: -tipo-brilho;
+}
+
+/* =========================================
+   ÁREA DA ÁRVORE
+   ========================================= */
+
+.strategy-viewport {
+    -fx-padding: 8px;
+
+    -fx-background-color: #050D13;
+    -fx-border-color: #0E1D26;
+    -fx-border-width: 1px;
+}
+
+/* =========================================
+   LIGAÇÕES
+   ========================================= */
+
+.strategy-link {
+    -fx-stroke: #3A2429;
+    -fx-stroke-width: 1.6px;
+    -fx-fill: transparent;
+}
+
+/* origem adquirida, destino ainda não: caminho aberto */
+.strategy-link-open {
+    -fx-stroke: -tipo-borda;
+}
+
+/* os dois lados adquiridos */
+.strategy-link-active {
+    -fx-stroke: -tipo-brilho;
+    -fx-stroke-width: 2.2px;
+}
+
+/* =========================================
+   NÓS (hexágonos)
+   ========================================= */
+
+.strategy-hex {
+    -fx-fill: #10181E;
+    -fx-stroke: -tipo-borda;
+    -fx-stroke-width: 1.6px;
+}
+
+.strategy-node:hover .strategy-hex {
+    -fx-stroke: #F1F3F5;
+}
+
+/* disponível: pode ser adquirida agora */
+.strategy-node-available .strategy-hex {
+    -fx-fill: -tipo-fundo;
+    -fx-stroke: -tipo-cor;
+}
+
+/* adquirida */
+.strategy-node-active .strategy-hex {
+    -fx-fill: -tipo-borda;
+    -fx-stroke: -tipo-brilho;
+    -fx-stroke-width: 2.4px;
+    -fx-effect: dropshadow(gaussian, -tipo-brilho, 14, 0.25, 0, 0);
+}
+
+/* bloqueada */
+.strategy-node-locked {
+    -fx-opacity: 0.5;
+}
+
+.strategy-node-locked .strategy-hex {
+    -fx-fill: #0B1419;
+    -fx-stroke: #34444F;
+}
+
+.strategy-node-glyph {
+    -fx-text-fill: -tipo-brilho;
+    -fx-font-size: 20px;
+}
+
+.strategy-node-locked .strategy-node-glyph {
+    -fx-text-fill: #6F8796;
+}
+
+.strategy-node-title {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.strategy-node-cost {
+    -fx-text-fill: #F2C230;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}

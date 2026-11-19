@@ -1,5 +1,6 @@
 package com.ludopatia.game.session;
 
+import com.ludopatia.game.infrastructure.model.entities.EstadoPartida;
 import com.ludopatia.game.infrastructure.model.entities.Partida;
 
 import java.util.Objects;
@@ -14,16 +15,16 @@ import java.util.Optional;
 public final class SessaoPartida {
 
     private static volatile PartidaConfig config;
-    private static volatile Partida partidaAtual;
+    private static volatile EstadoPartida estadoPartida;
 
     private SessaoPartida() { }
 
     public static void definir(PartidaConfig c) {
         config = Objects.requireNonNull(c);
-        partidaAtual = null;
+        estadoPartida = null;
     }
 
-    public static PartidaConfig obter() {
+    public static PartidaConfig obterPartidaConfig() {
         PartidaConfig c = config;
         if (c == null) {
             throw new IllegalStateException("Nenhuma partida configurada.");
@@ -31,16 +32,20 @@ public final class SessaoPartida {
         return c;
     }
 
-    public static void definirPartidaAtual(Partida partida) {
-        partidaAtual = Objects.requireNonNull(partida);
+    public static EstadoPartida obterEstadoPartida() {
+        return estadoPartida;
     }
 
-    public static Optional<Partida> obterPartidaAtual() {
-        return Optional.ofNullable(partidaAtual);
+    public static void definirEstadoPartidaAtual(EstadoPartida partida) {
+        estadoPartida = Objects.requireNonNull(partida);
+    }
+
+    public static Optional<EstadoPartida> getEstadoPartidaAtual() {
+        return Optional.ofNullable(estadoPartida);
     }
 
     public static void limpar() {
         config = null;
-        partidaAtual = null;
+        estadoPartida = null;
     }
 }

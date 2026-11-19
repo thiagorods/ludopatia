@@ -121,6 +121,9 @@
          <!-- Fundo do mapa -->
          <Pane fx:id="mapContainer" styleClass="map-background" />
 
+         <!-- Tela de estratégias: alternada com o mapa pelo menu lateral (fica abaixo do menu) -->
+         <fx:include fx:id="strategiesView" source="strategies-view.fxml" />
+
          <!-- Menu lateral -->
          <VBox fx:id="sideMenu" styleClass="side-menu" StackPane.alignment="TOP_LEFT">
 
@@ -214,32 +217,32 @@
 
             <HBox styleClass="country-data-row">
                <Label text="Expostos" />
-               <Label fx:id="dynExpostos" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynExpostos" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox styleClass="country-data-row">
                <Label text="Jogadores" />
-               <Label fx:id="dynJogadores" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynJogadores" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox styleClass="country-data-row">
                <Label text="Jogadores Recorrentes" />
-               <Label fx:id="dynRecorrentes" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynRecorrentes" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox styleClass="country-data-row">
                <Label text="Jogadores em Risco" />
-               <Label fx:id="dynEmRisco" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynEmRisco" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox styleClass="country-data-row">
                <Label text="Recuperados" />
-               <Label fx:id="dynRecuperados" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynRecuperados" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox styleClass="country-data-row">
                <Label text="Em Falência" />
-               <Label fx:id="dynFalencia" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               <Label fx:id="dynFalencia" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <HBox fx:id="initialCountryOption" onMouseClicked="#onEscolherPaisInicialButtonClicked" styleClass="details-button">

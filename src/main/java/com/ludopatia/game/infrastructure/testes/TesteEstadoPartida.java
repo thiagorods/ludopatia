@@ -1,5 +1,5 @@
 
-package com.ludopatia.game;
+package com.ludopatia.game.infrastructure.testes;
 
 import com.ludopatia.game.infrastructure.database.ConnectionFactory;
 import com.ludopatia.game.infrastructure.database.DatabaseInitializer;
@@ -34,12 +34,12 @@ public class TesteEstadoPartida {
             PartidaService service = new PartidaService();
 
             // 1. Cria uma partida temporária no Brasil.
-            Partida partidaCriada = service.criarPartida(
+            EstadoPartida estadoPartidaCriada = service.criarPartida(
                     "Empresa Teste Salvamento",
                     1
             );
 
-            idPartida = Math.toIntExact(partidaCriada.getId());
+            idPartida = Math.toIntExact(estadoPartidaCriada.getPartida().getId());
 
             System.out.println(
                     "Partida criada! ID: " + idPartida

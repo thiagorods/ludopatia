@@ -5,6 +5,7 @@ import com.ludopatia.game.infrastructure.database.DatabaseInitializer;
 
 import com.ludopatia.game.infrastructure.model.dao.PartidaDao;
 import com.ludopatia.game.infrastructure.model.dao.impl.PartidaDaoJDBC;
+import com.ludopatia.game.infrastructure.model.entities.EstadoPartida;
 import com.ludopatia.game.infrastructure.model.entities.Partida;
 
 import com.ludopatia.game.service.PartidaService;
@@ -23,12 +24,12 @@ public class TestePartida {
 
             // Brasil possui ID 1 no catálogo.
 
-            Partida partidaCriada = service.criarPartida(
+            EstadoPartida estadoPartidaCriada = service.criarPartida(
                     "Empresa Teste Ludopatia",
                     1
             );
 
-            int idPartida = Math.toIntExact(partidaCriada.getId());
+            int idPartida = Math.toIntExact(estadoPartidaCriada.getPartida().getId());
 
             System.out.println("Partida criada! ID: " + idPartida);
 

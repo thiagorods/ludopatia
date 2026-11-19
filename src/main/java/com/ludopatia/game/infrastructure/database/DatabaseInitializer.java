@@ -339,6 +339,9 @@ public final class DatabaseInitializer {
                 // Renomeia a coluna antiga da população, se existir.
                 garantirColunaNaoExpostos(connection);
 
+                // Adiciona a coluna em_falencia na população, se não existir.
+                adicionarColunaPartidaPaisFalenciaSeAusente(connection);
+
                 // Remove Capital do catálogo antigo, se existir.
                 removerCapitalEstrategia(connection);
 
@@ -351,6 +354,8 @@ public final class DatabaseInitializer {
                 TipoEstrategiaSeeder.popular(connection);
 
                 EstrategiaSeeder.popular(connection);
+
+                EstrategiaConexaoSeeder.popular(connection);
 
                 MarcoInfluenciaSeeder.popular(connection);
 
@@ -592,6 +597,23 @@ public final class DatabaseInitializer {
             throw new SQLException(
                     "A coluna num_nao_expostos não foi encontrada."
             );
+        }
+    }
+
+    private static void adicionarColunaPartidaPaisFalenciaSeAusente(
+            Connection connection) throws SQLException {
+
+        if (!colunaExiste(
+                connection,
+                "partida_pais",
+                "num_jogadores_em_falencia")) {
+
+            executar(connection, """
+                ALTER TABLE partida_pais
+                ADD COLUMN num_jogadores_em_falencia
+                INTEGER NOT NULL DEFAULT 0
+                CHECK (num_jogadores_em_falencia >= 0)
+                """);
         }
     }
 

@@ -60,7 +60,7 @@
                      <Insets />
                   </VBox.margin>
                </Label>
-                    <Label styleClass="field-hint" text="Mínimo 3 caracteres · Máximo 20 caracteres · Sem caracteres especiais" />
+                    <Label styleClass="field-hint" text="Mínimo 3 caracteres · Máximo 20 caracteres ·  Apenas &amp; * - como caracteres especiais" />
                     <HBox styleClass="card-footer">
                         <children>
                             <Button onMouseClicked="#onCancelarButtonClicked" styleClass="secondary-button" text="CANCELAR" />

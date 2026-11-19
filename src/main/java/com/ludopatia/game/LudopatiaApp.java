@@ -5,6 +5,7 @@ import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.dsl.FXGL;
 import com.ludopatia.game.controller.MainViewController;
 import com.ludopatia.game.infrastructure.database.DatabaseInitializer;
+import com.ludopatia.game.infrastructure.model.entities.Pais;
 import com.ludopatia.game.menu.LudopatiaSceneFactory;
 import com.ludopatia.game.service.PaisService;
 import com.ludopatia.game.session.PartidaConfig;
@@ -75,12 +76,12 @@ public class LudopatiaApp extends GameApplication {
 
     @Override
     protected void initGameVars(Map<String, Object> vars) {
-        PartidaConfig config = SessaoPartida.obter();
+        PartidaConfig config = SessaoPartida.obterPartidaConfig();
         vars.put("nomeEmpresa", config.nomeCasa());
         vars.put("idPaisInicial", config.idPaisInicial());
         vars.put("valorInfluencia", 0);
         vars.put("valorCiclo", 0);
-        vars.put("numJogadores", 0);
+        vars.put("numApostadores", 0);
     }
 
     @Override

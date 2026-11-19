@@ -1,29 +1,37 @@
 package com.ludopatia.game.controller;
 
 import com.almasb.fxgl.dsl.FXGL;
+import com.ludopatia.game.infrastructure.model.entities.EstadoPartida;
 import com.ludopatia.game.infrastructure.model.entities.Pais;
 import com.ludopatia.game.infrastructure.model.entities.Partida;
+import com.ludopatia.game.infrastructure.model.entities.PartidaPais;
 import com.ludopatia.game.service.PartidaService;
 import com.ludopatia.game.service.PaisService;
 import com.ludopatia.game.session.SessaoPartida;
+import com.ludopatia.game.utils.EstiloUtil;
 import com.ludopatia.game.utils.FaixaAtributo;
 import com.ludopatia.game.view.map.GeometriaMapa;
 import com.ludopatia.game.view.map.MapaView;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.sql.SQLException;
 import java.text.NumberFormat;
+import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -42,7 +50,7 @@ public class MainViewController {
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
     private static final String CAMINHO_BANDEIRAS = "/com/ludopatia/game/assets/images/main/";
     private static final String BANDEIRA_PADRAO = "default-country.png";
-    private static final String SEM_DADO = "—";
+    private static final String SEM_DADO = "0";
 
     // Medidas dos painéis sobrepostos ao mapa. Devem acompanhar main-view.css (.side-menu e .country-panel)
     // e as margens de 15 px do FXML. Servem para o mapa deslizar um país que ficaria escondido atrás de um painel.
@@ -58,6 +66,11 @@ public class MainViewController {
     @FXML private Pane mapContainer;
     @FXML private VBox countryPanel;
     @FXML private VBox newsPanel;
+
+    /* Tela de estratégias, incluída com fx:include (fx:id="strategiesView"). O JavaFX injeta a raiz da tela em
+     * strategiesView e o controller dela em strategiesViewController (fx:id + "Controller"). */
+    @FXML private Parent strategiesView;
+    @FXML private StrategiesViewController strategiesViewController;
 
     @FXML private HBox sideMenuMapOption;
     @FXML private HBox sideMenuStrategiesOption;
@@ -91,6 +104,9 @@ public class MainViewController {
 
     private MapaView mapa;
 
+    private final Map<Aba, Node> visoes = new EnumMap<>(Aba.class);
+    private final Map<Aba, Node> opcoesMenu = new EnumMap<>(Aba.class);
+
     private final String nomeEmpresa = FXGL.gets("nomeEmpresa");
 
     @FXML
@@ -104,11 +120,13 @@ public class MainViewController {
 
         /* Vinculando elementos do cabeçalho com variáveis de estado da partida */
         totalInfluenceNumber.textProperty().bind(FXGL.getip("valorInfluencia").asString());
+
+        configurarNavegacao();
     }
 
     // ------------------------------------------------------------------ exibição
     public void aoExibir() {
-        if (SessaoPartida.obter().idPaisInicial() == -1) {
+        if (SessaoPartida.obterPartidaConfig().idPaisInicial() == -1) {
             System.out.println("Escolha o país onde " + nomeEmpresa + " deve iniciar!");
         }
     }
@@ -192,7 +210,12 @@ public class MainViewController {
         attrVulnerabilidade.setText(formatarAtributo(pais.getVulnerabilidade()));
         attrResistencia.setText(formatarAtributo(pais.getResistencia()));
 
-        limparDadosDinamicos();
+        EstadoPartida estadoPartida = SessaoPartida.obterEstadoPartida();
+        PartidaPais paisDadosDinamicos = null;
+        if (estadoPartida != null) {
+            paisDadosDinamicos = estadoPartida.getPaises().get(pais.getId()-1); // -1 pois é o índice da lista
+        }
+        limparDadosDinamicos(paisDadosDinamicos);
         countryFlag.setImage(carregarBandeira(forma == null ? null : forma.bandeira));
         countryFlag.getStyleClass().clear();
         countryFlag.setStyle("country-flag");
@@ -203,11 +226,22 @@ public class MainViewController {
     }
 
     /** Ponto de ligação futuro: quando existir PaisEstado, preencher aqui os valores da partida. */
-    private void limparDadosDinamicos() {
-        for (Label label : new Label[]{dynNaoExpostos, dynExpostos, dynJogadores, dynRecorrentes,
-                dynEmRisco, dynRecuperados, dynFalencia}) {
-            label.setText(SEM_DADO);
+    private void limparDadosDinamicos(PartidaPais pais) {
+        if (pais == null) {
+            for (Label label : new Label[]{dynNaoExpostos, dynExpostos, dynJogadores, dynRecorrentes,
+                    dynEmRisco, dynRecuperados, dynFalencia}) {
+                label.setText(SEM_DADO);
+            }
+        } else {
+            dynNaoExpostos.setText(Long.toString(pais.getNumNaoExpostos()));
+            dynExpostos.setText(Long.toString(pais.getNumExpostos()));
+            dynJogadores.setText(Long.toString(pais.getNumJogadores()));
+            dynRecuperados.setText(Long.toString(pais.getNumRecuperados()));
+            dynRecorrentes.setText(Long.toString(pais.getNumJogadoresRecorrentes()));
+            dynEmRisco.setText(Long.toString(pais.getNumJogadoresEmRisco()));
+            //dynFalencia.setText(Long.toString(pais.getNumEmFalencia()));
         }
+
     }
 
     private Image carregarBandeira(String arquivo) {
@@ -247,19 +281,23 @@ public class MainViewController {
                     try {
                         // Só altera o estado do FXGL depois que a criação no banco
                         // terminar com sucesso. Assim, uma falha permite tentar de novo.
-                        Partida partida = new PartidaService().criarPartida(
+                        EstadoPartida estado = new PartidaService().criarPartida(
                                 nomeEmpresa,
                                 idPaisSelecionado
                         );
 
-                        SessaoPartida.definirPartidaAtual(partida);
+                        SessaoPartida.definirEstadoPartidaAtual(estado);
 
-                        FXGL.set("idPaisInicial", partida.getIdPaisInicial());
-                        FXGL.set("valorCiclo", partida.getCiclo());
-                        FXGL.set("valorInfluencia", partida.getValorInfluencia());
+                        FXGL.set("idPaisInicial", estado.getPartida().getIdPaisInicial());
+                        FXGL.set("valorCiclo", estado.getPartida().getCiclo());
+                        FXGL.set("valorInfluencia", estado.getPartida().getValorInfluencia());
+                        FXGL.set("numNaoExpostos", estado.getPaises().get(idPaisSelecionado).getNumNaoExpostos());
 
                         mapa.definirAtivo(idPaisSelecionado, true);
                         mapa.definirIntensidade(idPaisSelecionado, 0.1);
+
+                        /* Fazer com que os atributos dinâmicos do país inicial reflitam a inserção em
+                         * PartidaPais, no banco de dados*/
 
                         /* Próxima etapa: iniciar o motor de simulação com a partida. */
 
@@ -274,37 +312,66 @@ public class MainViewController {
     }
 
     // ------------------------------------------------------------------ navegação entre abas
+
+    /** Abas do menu lateral. Cada uma corresponde a uma "visão" que ocupa a área central do jogo. */
+    private enum Aba { MAPA, ESTRATEGIAS, RECURSOS }
+
+    /**
+     * Registra a visão e a opção de menu de cada aba. Para ligar a tela de recursos depois, basta incluí-la no
+     * main-view.fxml (fx:include) e registrar aqui: visoes.put(Aba.RECURSOS, resourcesView).
+     */
+    private void configurarNavegacao() {
+        visoes.put(Aba.MAPA, mapContainer);
+        visoes.put(Aba.ESTRATEGIAS, strategiesView);
+
+        opcoesMenu.put(Aba.MAPA, sideMenuMapOption);
+        opcoesMenu.put(Aba.ESTRATEGIAS, sideMenuStrategiesOption);
+        opcoesMenu.put(Aba.RECURSOS, sideMenuResourcesOption);
+
+        // a tela de estratégias fica ao lado do menu lateral, que está numa camada acima dela
+        StackPane.setAlignment(strategiesView, Pos.TOP_LEFT);
+        StackPane.setMargin(strategiesView, new Insets(
+                MARGEM_PAINEIS,
+                MARGEM_PAINEIS,
+                MARGEM_PAINEIS,
+                MARGEM_PAINEIS + LARGURA_MENU_LATERAL + MARGEM_PAINEIS));
+
+        abrirAba(Aba.MAPA);
+    }
+
+    /** Mostra a visão da aba e esconde as demais; as telas continuam criadas, então o mapa preserva zoom e seleção. */
+    private void abrirAba(Aba aba) {
+        if (!visoes.containsKey(aba)) {
+            System.out.println("A aba " + aba + " ainda não foi implementada.");
+            return;
+        }
+
+        visoes.forEach((outra, visao) -> definirPainelVisivel(visao, outra == aba));
+        opcoesMenu.forEach((outra, opcao) -> EstiloUtil.definirClasse(opcao, "menu-option-active", outra == aba));
+
+        // painéis que só fazem sentido sobre o mapa
+        boolean noMapa = aba == Aba.MAPA;
+        definirPainelVisivel(newsPanel, noMapa);
+        definirPainelVisivel(countryPanel, noMapa && mapa.getPaisSelecionado() != null);
+
+        if (aba == Aba.ESTRATEGIAS) {
+            strategiesViewController.aoExibir();
+        }
+    }
+
     @FXML
     protected void onMapaButtonClicked() {
-        definirPainelVisivel((Node) countryPanel, false);
-        definirPainelVisivel((Node) newsPanel, true);
-
-        sideMenuMapOption.getStyleClass().add("menu-option-active");
-        sideMenuStrategiesOption.getStyleClass().setAll("menu-option");
-        sideMenuResourcesOption.getStyleClass().setAll("menu-option");
+        abrirAba(Aba.MAPA);
     }
 
     @FXML
     protected void onEstrategiasButtonClicked() {
-        definirPainelVisivel((Node) countryPanel, false);
-        definirPainelVisivel((Node) newsPanel, false);
-
-        sideMenuMapOption.getStyleClass().setAll("menu-option");
-        sideMenuStrategiesOption.getStyleClass().add("menu-option-active");
-        sideMenuResourcesOption.getStyleClass().setAll("menu-option");
+        abrirAba(Aba.ESTRATEGIAS);
     }
 
     @FXML
     protected void onRecursosButtonClicked() {
-        definirPainelVisivel((Node) countryPanel, false);
-        definirPainelVisivel((Node) newsPanel, false);
-
-        sideMenuMapOption.getStyleClass().setAll("menu-option");
-        sideMenuStrategiesOption.getStyleClass().setAll("menu-option");
-        sideMenuResourcesOption.getStyleClass().add("menu-option-active");
+        abrirAba(Aba.RECURSOS);
     }
-
-
-
 
 }

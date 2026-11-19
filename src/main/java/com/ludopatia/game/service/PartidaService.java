@@ -19,13 +19,12 @@ import java.util.Set;
 public class PartidaService {
 
     /**
-     * Cria uma partida e inicializa seu país.
+     * Cria uma partida e inicializa seus países.
      * Também concede o marco inicial de Influência.
      *
-     * @return a partida persistida, com o ID e o saldo atualizado.
+     * @return o estado completo da partida recém-criada.
      */
-
-    public Partida criarPartida(
+    public EstadoPartida criarPartida(
             String nomeEmpresa,
             int idPaisInicial) throws SQLException {
 
@@ -100,7 +99,7 @@ public class PartidaService {
                     partidaPaisDao.adicionar(estadoInicial);
                 }
 
-                // Apenas o país ESCOLHIDO é considerado
+                // Apenas o país escolhido é considerado
                 // inicial para a conquista do primeiro marco.
                 MarcoInfluenciaService marcoService =
                         new MarcoInfluenciaService(connection);
@@ -111,30 +110,24 @@ public class PartidaService {
                         1
                 );
 
-                // Recupera o saldo atualizado pela recompensa.
-                Partida partidaSalva = partidaDao
-                        .buscarPorId(idPartida)
-                        .orElseThrow(() -> new SQLException(
-                                "A partida não pôde ser recuperada."
-                        ));
+                // Recupera o estado completo da partida,
+                // incluindo o saldo atualizado pela recompensa.
+                EstadoPartida estado = carregarEstadoPartida(
+                        connection,
+                        idPartida
+                );
 
+                // Confirma a criação e a inicialização completa.
                 connection.commit();
 
-                return partidaSalva;
+                return estado;
 
             } catch (SQLException | RuntimeException e) {
-
-                try {
-                    connection.rollback();
-                } catch (SQLException erroRollback) {
-                    e.addSuppressed(erroRollback);
-                }
-
+                realizarRollback(connection, e);
                 throw e;
             }
         }
     }
-
 
     /**
      * Salva o estado completo de uma partida existente.
@@ -147,7 +140,11 @@ public class PartidaService {
                 "O estado da partida é obrigatório."
         );
 
-        Partida partida = estado.getPartida();
+        Partida partida = Objects.requireNonNull(
+                estado.getPartida(),
+                "A partida associada ao estado é obrigatória."
+        );
+
         long idPartida = partida.getId();
 
         if (idPartida <= 0) {
@@ -314,7 +311,7 @@ public class PartidaService {
     }
 
     /**
-     * Reconstrói o EstadoPartida a partir do SQLite.
+     * Recupera uma partida existente e reconstrói seu estado completo.
      */
     public EstadoPartida recuperarPartida(long idPartida)
             throws SQLException {
@@ -331,33 +328,10 @@ public class PartidaService {
             connection.setAutoCommit(false);
 
             try {
-                PartidaDao partidaDao =
-                        new PartidaDaoJDBC(connection);
-
-                PartidaPaisDao partidaPaisDao =
-                        new PartidaPaisDaoJDBC(connection);
-
-                PartidaEstrategiaDao estrategiaDao =
-                        new PartidaEstrategiaDaoJDBC(connection);
-
-                PartidaNoticiaDao noticiaDao =
-                        new PartidaNoticiaDaoJDBC(connection);
-
-                MarcoInfluenciaDao marcoDao =
-                        new MarcoInfluenciaDaoJDBC(connection);
-
-                Partida partida = partidaDao
-                        .buscarPorId(idPartida)
-                        .orElseThrow(() -> new SQLException(
-                                "Partida não encontrada: " + idPartida
-                        ));
-
-                EstadoPartida estado = new EstadoPartida(
-                        partida,
-                        partidaPaisDao.listarPorPartida(idPartida),
-                        estrategiaDao.listarPorPartida(idPartida),
-                        noticiaDao.listarPorPartida(idPartida),
-                        marcoDao.listarEstadosPorPartida(idPartida)
+                // Utiliza o método auxiliar para montar o estado.
+                EstadoPartida estado = carregarEstadoPartida(
+                        connection,
+                        idPartida
                 );
 
                 connection.commit();
@@ -369,6 +343,50 @@ public class PartidaService {
                 throw e;
             }
         }
+    }
+
+    /**
+     * Carrega todos os componentes de uma partida a partir do banco.
+     *
+     * Utiliza a conexão recebida, permitindo que seja chamado
+     * dentro de uma transação já iniciada por outro método.
+     *
+     * Não abre, fecha, confirma ou desfaz a transação.
+     */
+    private EstadoPartida carregarEstadoPartida(
+            Connection connection,
+            long idPartida) throws SQLException {
+
+        PartidaDao partidaDao =
+                new PartidaDaoJDBC(connection);
+
+        PartidaPaisDao partidaPaisDao =
+                new PartidaPaisDaoJDBC(connection);
+
+        PartidaEstrategiaDao estrategiaDao =
+                new PartidaEstrategiaDaoJDBC(connection);
+
+        PartidaNoticiaDao noticiaDao =
+                new PartidaNoticiaDaoJDBC(connection);
+
+        MarcoInfluenciaDao marcoDao =
+                new MarcoInfluenciaDaoJDBC(connection);
+
+        // Recupera os dados gerais da partida.
+        Partida partida = partidaDao
+                .buscarPorId(idPartida)
+                .orElseThrow(() -> new SQLException(
+                        "Partida não encontrada: " + idPartida
+                ));
+
+        // Recupera todos os componentes associados à partida.
+        return new EstadoPartida(
+                partida,
+                partidaPaisDao.listarPorPartida(idPartida),
+                estrategiaDao.listarPorPartida(idPartida),
+                noticiaDao.listarPorPartida(idPartida),
+                marcoDao.listarEstadosPorPartida(idPartida)
+        );
     }
 
     /**

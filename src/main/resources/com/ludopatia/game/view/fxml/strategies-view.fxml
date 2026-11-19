@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.ludopatia.game.controller.StrategiesViewController"
-            prefHeight="400.0" prefWidth="600.0">
+<!--
+  Tela de estratégias. Estrutura fixa (título, abas e área da árvore); as abas e os nós são criados
+  pelo StrategiesViewController a partir do banco. Incluída em main-view.fxml com fx:include.
+-->
+<VBox styleClass="strategies-panel" stylesheets="@../css/strategies-view.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ludopatia.game.controller.StrategiesViewController">
 
-</AnchorPane>
+   <HBox styleClass="strategies-heading">
+      <Region styleClass="strategies-accent" />
+      <Label styleClass="strategies-title" text="ÁRVORE DE ESTRATÉGIAS" />
+   </HBox>
+
+   <HBox fx:id="strategyTabs" styleClass="strategy-tabs" />
+
+   <StackPane fx:id="treeViewport" styleClass="strategy-viewport" VBox.vgrow="ALWAYS" />
+
+</VBox>

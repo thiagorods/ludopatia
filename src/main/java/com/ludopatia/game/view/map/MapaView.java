@@ -349,7 +349,7 @@ public class MapaView extends Pane {
     }
 
     /** Anima uma bolinha percorrendo a ligação de {@code de} até {@code para}; depois chama {@code aoTerminar}. */
-    public void animarExpansao(long de, long para, Runnable aoTerminar) {
+    public void animarExpansao(Integer de, Integer para, Runnable aoTerminar) {
         String cDe = codigoPorPaisId.get(de);
         String cPara = codigoPorPaisId.get(para);
         if (cDe == null || cPara == null) {
