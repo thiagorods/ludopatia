@@ -103,7 +103,7 @@
                <VBox styleClass="date-text">
                   <Label styleClass="date-label" text="DIA ATUAL" />
 
-                  <Label styleClass="date-value" text="01/01/2026" />
+                  <Label fx:id="gameDateValue" styleClass="date-value" text="01/01/2026" />
                </VBox>
             </HBox>
 
@@ -206,6 +206,11 @@
             <HBox styleClass="country-data-row">
                <Label text="Resistência" />
                <Label fx:id="attrResistencia" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <HBox styleClass="country-data-row">
+               <Label text="Bônus de Expansão" />
+               <Label fx:id="attrBonusExpansao" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
             </HBox>
 
             <Label styleClass="section-label" text="ATRIBUTOS DINÂMICOS" />

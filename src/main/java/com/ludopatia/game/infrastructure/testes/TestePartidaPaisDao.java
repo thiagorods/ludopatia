@@ -76,6 +76,8 @@ public class TestePartidaPaisDao {
                             0,
                             0,
                             0,
+                            0,       // exposição acumulada
+                            false,   // país ainda inativo
                             null
                     );
 
@@ -109,6 +111,8 @@ public class TestePartidaPaisDao {
                             0,
                             0,
                             0,
+                            1000,    // exposição acumulada
+                            true,    // país ativado
                             null
                     );
 
@@ -126,6 +130,8 @@ public class TestePartidaPaisDao {
 
                     if (!atualizado ||
                             resultado.getNumExpostos() != 1000 ||
+                            resultado.getNumExpostosAcumulado() != 1000 ||
+                            !resultado.isAtivo() ||
                             resultado.getNumNaoExpostos() !=
                                     populacaoTotal - 1000) {
 

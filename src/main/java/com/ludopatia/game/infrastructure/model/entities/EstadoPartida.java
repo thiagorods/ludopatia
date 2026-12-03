@@ -163,6 +163,23 @@ public class EstadoPartida {
         marcosInfluencia.clear();
     }
 
+    /** Consulta por ID, sem depender da ordem da lista retornada pelo SQLite. */
+    public java.util.Optional<PartidaPais> buscarPaisPorId(int idPais) {
+        return paises.stream().filter(p -> p.getIdPais() == idPais).findFirst();
+    }
+
+    public long getNumExpostosAcumulado() {
+        return paises.stream().mapToLong(PartidaPais::getNumExpostosAcumulado).sum();
+    }
+
+    public long getNumJogadoresEmFalencia() {
+        return paises.stream().mapToLong(PartidaPais::getNumJogadoresEmFalencia).sum();
+    }
+
+    public long getNumPaisesAtivos() {
+        return paises.stream().filter(PartidaPais::isAtivo).count();
+    }
+
     // Indicadores População
 
     public long getNumApostadores() {

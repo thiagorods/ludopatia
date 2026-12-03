@@ -138,6 +138,12 @@ public class TesteEstadoPartida {
                     // Recuperados.
                     paisInicial.getNumRecuperados(),
 
+                    // Exposição histórica (somente 975 entraram em EX).
+                    paisInicial.getNumExpostosAcumulado() + NOVOS_EXPOSTOS,
+
+                    // O país foi ativado.
+                    true,
+
                     // Reação do país.
                     paisInicial.getValorReacaoPais()
             );
@@ -282,7 +288,10 @@ public class TesteEstadoPartida {
                     paisRecuperado.getNumExpostos()
                             != paisInicial.getNumExpostos() + NOVOS_EXPOSTOS ||
                     paisRecuperado.getNumJogadoresEmFalencia()
-                            != falidosInicial + NOVOS_FALIDOS) {
+                            != falidosInicial + NOVOS_FALIDOS ||
+                    paisRecuperado.getNumExpostosAcumulado()
+                            != paisInicial.getNumExpostosAcumulado() + NOVOS_EXPOSTOS ||
+                    !paisRecuperado.isAtivo()) {
 
                 throw new IllegalStateException(
                         "Falha ao salvar ou recuperar a partida."

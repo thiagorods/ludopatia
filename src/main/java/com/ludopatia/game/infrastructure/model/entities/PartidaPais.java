@@ -13,6 +13,9 @@ public class PartidaPais {
     private final long numJogadoresEmRisco;
     private final long numJogadoresEmFalencia;
     private final long numRecuperados;
+    // Contador histórico (não é um compartimento populacional).
+    private final long numExpostosAcumulado;
+    private final boolean ativo;
 
     private final Double valorReacaoPais;
 
@@ -26,6 +29,8 @@ public class PartidaPais {
             long numJogadoresEmRisco,
             long numJogadoresEmFalencia,
             long numRecuperados,
+            long numExpostosAcumulado,
+            boolean ativo,
             Double valorReacaoPais) {
 
         if (idPartida <= 0 || idPais <= 0) {
@@ -47,6 +52,13 @@ public class PartidaPais {
             );
         }
 
+        if (numExpostosAcumulado < numExpostos || numExpostosAcumulado < 0) {
+            throw new IllegalArgumentException("Exposição acumulada menor que EX atual.");
+        }
+        if (!ativo && numExpostosAcumulado > 0) {
+            throw new IllegalArgumentException("País inativo não pode ter exposição acumulada.");
+        }
+
         if (valorReacaoPais != null &&
                 !Double.isFinite(valorReacaoPais)) {
 
@@ -64,7 +76,24 @@ public class PartidaPais {
         this.numJogadoresEmRisco = numJogadoresEmRisco;
         this.numJogadoresEmFalencia = numJogadoresEmFalencia;
         this.numRecuperados = numRecuperados;
+        this.numExpostosAcumulado = numExpostosAcumulado;
+        this.ativo = ativo;
         this.valorReacaoPais = valorReacaoPais;
+    }
+
+    /**
+     * Construtor legado: preserva compatibilidade com testes e chamadas antigas.
+     * Não é possível reconstruir exposição histórica a partir dos compartimentos.
+     * Para simulação real, sempre utilizar o construtor completo.
+     */
+    @Deprecated
+    public PartidaPais(int idPartida, int idPais, long numNaoExpostos,
+                       long numExpostos, long numJogadores, long numJogadoresRecorrentes,
+                       long numJogadoresEmRisco, long numJogadoresEmFalencia,
+                       long numRecuperados, Double valorReacaoPais) {
+        this(idPartida, idPais, numNaoExpostos, numExpostos, numJogadores,
+                numJogadoresRecorrentes, numJogadoresEmRisco, numJogadoresEmFalencia,
+                numRecuperados, numExpostos, numExpostos > 0, valorReacaoPais);
     }
 
     public long getIdPartida() {
@@ -102,6 +131,10 @@ public class PartidaPais {
     public long getNumRecuperados() {
         return numRecuperados;
     }
+
+    public long getNumExpostosAcumulado() { return numExpostosAcumulado; }
+
+    public boolean isAtivo() { return ativo; }
 
     public Double getValorReacaoPais() {
         return valorReacaoPais;

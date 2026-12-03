@@ -81,17 +81,24 @@ public class LudopatiaApp extends GameApplication {
         vars.put("idPaisInicial", config.idPaisInicial());
         vars.put("valorInfluencia", 0);
         vars.put("valorCiclo", 0);
-        vars.put("numApostadores", 0);
+        vars.put("numApostadores", 0L);
     }
 
     @Override
     protected void initGame() {
         /* Vincula o botão de Escolher País Inicial à variável de estado
-        * "idPaisInicial". Quando essa variável é alterada dentro do jogo, o botão
-        * é configurado para não aparecer mais.
-        * */
+         * "idPaisInicial". Quando essa variável é alterada dentro do jogo, o botão
+         * é configurado para não aparecer mais.
+         * */
         FXGL.getip("idPaisInicial").addListener((obs, antigo, novo) ->
                 controller.definirInitialCountryOptionVisivel(false));
+    }
+
+    @Override
+    protected void onUpdate(double tpf) {
+        if (controller != null) {
+            controller.aoAtualizar(tpf);
+        }
     }
 
     public static void main(String[] args) {

@@ -233,6 +233,11 @@ public final class DatabaseInitializer {
                     num_jogadores_em_falencia INTEGER NOT NULL DEFAULT 0
                         CHECK (num_jogadores_em_falencia >= 0),
 
+                    num_expostos_acumulado INTEGER NOT NULL DEFAULT 0
+                        CHECK (num_expostos_acumulado >= 0),
+                    ativo INTEGER NOT NULL DEFAULT 0
+                        CHECK (ativo IN (0, 1)),
+
                     valor_reacao_pais REAL,
 
                     PRIMARY KEY (
@@ -341,6 +346,7 @@ public final class DatabaseInitializer {
 
                 // Adiciona a coluna em_falencia na população, se não existir.
                 adicionarColunaPartidaPaisFalenciaSeAusente(connection);
+                adicionarEstadoSimulacaoPartidaPaisSeAusente(connection);
 
                 // Remove Capital do catálogo antigo, se existir.
                 removerCapitalEstrategia(connection);
@@ -614,6 +620,25 @@ public final class DatabaseInitializer {
                 INTEGER NOT NULL DEFAULT 0
                 CHECK (num_jogadores_em_falencia >= 0)
                 """);
+        }
+    }
+
+    /** Colunas adicionadas pelo Motor de Simulação; segura para bancos antigos. */
+    private static void adicionarEstadoSimulacaoPartidaPaisSeAusente(
+            Connection connection) throws SQLException {
+        if (!colunaExiste(connection, "partida_pais", "num_expostos_acumulado")) {
+            executar(connection, """
+                    ALTER TABLE partida_pais
+                    ADD COLUMN num_expostos_acumulado INTEGER NOT NULL DEFAULT 0
+                        CHECK (num_expostos_acumulado >= 0)
+                    """);
+        }
+        if (!colunaExiste(connection, "partida_pais", "ativo")) {
+            executar(connection, """
+                    ALTER TABLE partida_pais
+                    ADD COLUMN ativo INTEGER NOT NULL DEFAULT 0
+                        CHECK (ativo IN (0, 1))
+                    """);
         }
     }
 

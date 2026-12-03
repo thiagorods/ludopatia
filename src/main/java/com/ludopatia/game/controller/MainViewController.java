@@ -1,6 +1,13 @@
 package com.ludopatia.game.controller;
 
 import com.almasb.fxgl.dsl.FXGL;
+import com.ludopatia.game.engine.ConfiguracaoSimulacao;
+import com.ludopatia.game.engine.ControladorTemporalSimulacao;
+import com.ludopatia.game.engine.MotorSimulacao;
+import com.ludopatia.game.engine.ResultadoCiclo;
+import com.ludopatia.game.infrastructure.model.entities.Estrategia;
+import com.ludopatia.game.infrastructure.model.entities.StatusPartida;
+import com.ludopatia.game.service.EstrategiaService;
 import com.ludopatia.game.infrastructure.model.entities.EstadoPartida;
 import com.ludopatia.game.infrastructure.model.entities.Pais;
 import com.ludopatia.game.infrastructure.model.entities.Partida;
@@ -13,6 +20,7 @@ import com.ludopatia.game.utils.FaixaAtributo;
 import com.ludopatia.game.view.map.GeometriaMapa;
 import com.ludopatia.game.view.map.MapaView;
 import javafx.fxml.FXML;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -27,13 +35,18 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Controller da tela principal (main-view.fxml).
@@ -48,6 +61,9 @@ import java.util.Map;
 public class MainViewController {
 
     private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
+    /** Ciclo zero = 01/01/2026; ciclo 450 = 27/03/2027. */
+    private static final LocalDate DATA_INICIAL = LocalDate.of(2026, 1, 1);
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/uuuu");
     private static final String CAMINHO_BANDEIRAS = "/com/ludopatia/game/assets/images/main/";
     private static final String BANDEIRA_PADRAO = "default-country.png";
     private static final String SEM_DADO = "0";
@@ -62,6 +78,7 @@ public class MainViewController {
     @FXML private Label countryReachedNumber;
     @FXML private Label totalPlayersNumber;
     @FXML private Label totalInfluenceNumber;
+    @FXML private Label gameDateValue;
 
     @FXML private Pane mapContainer;
     @FXML private VBox countryPanel;
@@ -88,6 +105,7 @@ public class MainViewController {
     @FXML private Label attrReceptividade;
     @FXML private Label attrVulnerabilidade;
     @FXML private Label attrResistencia;
+    @FXML private Label attrBonusExpansao;
 
     @FXML private Label dynNaoExpostos;
     @FXML private Label dynExpostos;
@@ -103,6 +121,15 @@ public class MainViewController {
     private final Tooltip dicaDescricao = new Tooltip();
 
     private MapaView mapa;
+    private MotorSimulacao motor;
+    private ControladorTemporalSimulacao temporizador;
+    private final PartidaService partidaService = new PartidaService();
+    /** Escritas SQLite fora da JavaFX Application Thread; no máximo um ciclo pendente. */
+    private final ExecutorService ioSimulacao = Executors.newSingleThreadExecutor(r -> {
+        Thread worker = new Thread(r, "ludopatia-simulacao-db");
+        worker.setDaemon(true);
+        return worker;
+    });
 
     private final Map<Aba, Node> visoes = new EnumMap<>(Aba.class);
     private final Map<Aba, Node> opcoesMenu = new EnumMap<>(Aba.class);
@@ -111,12 +138,14 @@ public class MainViewController {
 
     @FXML
     private void initialize() {
+        atualizarDataPartida(0); // Antes de iniciar a partida, exibir o dia inicial.
         dicaDescricao.setWrapText(true);
         dicaDescricao.setMaxWidth(320);
         Tooltip.install(countryDescription, dicaDescricao);
 
         carregarPaises();
         construirMapa();
+        configurarMotor();
 
         /* Vinculando elementos do cabeçalho com variáveis de estado da partida */
         totalInfluenceNumber.textProperty().bind(FXGL.getip("valorInfluencia").asString());
@@ -128,6 +157,14 @@ public class MainViewController {
     public void aoExibir() {
         if (SessaoPartida.obterPartidaConfig().idPaisInicial() == -1) {
             System.out.println("Escolha o país onde " + nomeEmpresa + " deve iniciar!");
+        }
+        EstadoPartida atual = SessaoPartida.obterEstadoPartida();
+        if (atual != null) {
+            atualizarInterfaceSimulacao(atual);
+            if (atual.getPartida().getStatus() == StatusPartida.EM_ANDAMENTO
+                    && atual.getNumPaisesAtivos() > 0 && !temporizador.isExecutando()) {
+                temporizador.iniciar();
+            }
         }
     }
 
@@ -209,11 +246,15 @@ public class MainViewController {
         attrReceptividade.setText(formatarAtributo(pais.getReceptividade()));
         attrVulnerabilidade.setText(formatarAtributo(pais.getVulnerabilidade()));
         attrResistencia.setText(formatarAtributo(pais.getResistencia()));
+        // O catálogo armazena percentuais como 40.0 (Brasil), não como fração 0.40.
+        NumberFormat percentual = NumberFormat.getPercentInstance(PT_BR);
+        percentual.setMaximumFractionDigits(2);
+        attrBonusExpansao.setText(percentual.format(pais.getBonusExpansaoPercentual() / 100.0));
 
         EstadoPartida estadoPartida = SessaoPartida.obterEstadoPartida();
         PartidaPais paisDadosDinamicos = null;
         if (estadoPartida != null) {
-            paisDadosDinamicos = estadoPartida.getPaises().get(pais.getId()-1); // -1 pois é o índice da lista
+            paisDadosDinamicos = estadoPartida.buscarPaisPorId(pais.getId()).orElse(null);
         }
         limparDadosDinamicos(paisDadosDinamicos);
         countryFlag.setImage(carregarBandeira(forma == null ? null : forma.bandeira));
@@ -225,7 +266,7 @@ public class MainViewController {
         return valor + " · " + FaixaAtributo.rotulo(valor);
     }
 
-    /** Ponto de ligação futuro: quando existir PaisEstado, preencher aqui os valores da partida. */
+    /** Preenche os indicadores com o estado mais recente do país selecionado. */
     private void limparDadosDinamicos(PartidaPais pais) {
         if (pais == null) {
             for (Label label : new Label[]{dynNaoExpostos, dynExpostos, dynJogadores, dynRecorrentes,
@@ -233,13 +274,14 @@ public class MainViewController {
                 label.setText(SEM_DADO);
             }
         } else {
-            dynNaoExpostos.setText(Long.toString(pais.getNumNaoExpostos()));
-            dynExpostos.setText(Long.toString(pais.getNumExpostos()));
-            dynJogadores.setText(Long.toString(pais.getNumJogadores()));
-            dynRecuperados.setText(Long.toString(pais.getNumRecuperados()));
-            dynRecorrentes.setText(Long.toString(pais.getNumJogadoresRecorrentes()));
-            dynEmRisco.setText(Long.toString(pais.getNumJogadoresEmRisco()));
-            //dynFalencia.setText(Long.toString(pais.getNumEmFalencia()));
+            NumberFormat formato = NumberFormat.getIntegerInstance(PT_BR);
+            dynNaoExpostos.setText(formato.format(pais.getNumNaoExpostos()));
+            dynExpostos.setText(formato.format(pais.getNumExpostos()));
+            dynJogadores.setText(formato.format(pais.getNumJogadores()));
+            dynRecuperados.setText(formato.format(pais.getNumRecuperados()));
+            dynRecorrentes.setText(formato.format(pais.getNumJogadoresRecorrentes()));
+            dynEmRisco.setText(formato.format(pais.getNumJogadoresEmRisco()));
+            dynFalencia.setText(formato.format(pais.getNumJogadoresEmFalencia()));
         }
 
     }
@@ -268,6 +310,12 @@ public class MainViewController {
             return;
         }
 
+        if (paisSelecionado.getNome().equalsIgnoreCase("China")) {
+            FXGL.getDialogService().showMessageBox(
+                    "A China não pode ser escolhida como país inicial na versão 3.");
+            return;
+        }
+
         String textoConfirmacao =
                 "Iniciar em " + paisSelecionado.getNome() + "?";
 
@@ -279,36 +327,158 @@ public class MainViewController {
                     }
 
                     try {
-                        // Só altera o estado do FXGL depois que a criação no banco
-                        // terminar com sucesso. Assim, uma falha permite tentar de novo.
-                        EstadoPartida estado = new PartidaService().criarPartida(
-                                nomeEmpresa,
-                                idPaisSelecionado
-                        );
-
-                        SessaoPartida.definirEstadoPartidaAtual(estado);
-
-                        FXGL.set("idPaisInicial", estado.getPartida().getIdPaisInicial());
-                        FXGL.set("valorCiclo", estado.getPartida().getCiclo());
-                        FXGL.set("valorInfluencia", estado.getPartida().getValorInfluencia());
-                        FXGL.set("numNaoExpostos", estado.getPaises().get(idPaisSelecionado).getNumNaoExpostos());
-
-                        mapa.definirAtivo(idPaisSelecionado, true);
-                        mapa.definirIntensidade(idPaisSelecionado, 0.1);
-
-                        /* Fazer com que os atributos dinâmicos do país inicial reflitam a inserção em
-                         * PartidaPais, no banco de dados*/
-
-                        /* Próxima etapa: iniciar o motor de simulação com a partida. */
-
-                    } catch (SQLException e) {
-                        System.err.println(
-                                "Não foi possível iniciar a partida. Verifique o banco de dados e tente novamente."
-                        );
+                        // Persistir antes de publicar no estado global e no mapa.
+                        EstadoPartida criado = partidaService.criarPartida(
+                                nomeEmpresa, idPaisSelecionado);
+                        EstadoPartida inicializado = motor.inicializarPartida(criado);
+                        partidaService.salvarPartida(inicializado);
+                        // Recarregar após a avaliação transacional dos marcos.
+                        EstadoPartida persistido = partidaService.recuperarPartida(
+                                criado.getPartida().getId());
+                        SessaoPartida.definirEstadoPartidaAtual(persistido);
+                        FXGL.set("idPaisInicial", persistido.getPartida().getIdPaisInicial());
+                        atualizarInterfaceSimulacao(persistido);
+                        temporizador.iniciar();
+                    } catch (SQLException | RuntimeException e) {
+                        temporizador.encerrar();
+                        System.err.println("Falha ao iniciar a simulação: " + e.getMessage());
                         e.printStackTrace();
+                        FXGL.getDialogService().showMessageBox(
+                                "Não foi possível iniciar a simulação. "
+                                        + "Consulte o console para detalhes.");
                     }
                 }
         );
+    }
+
+    // ------------------------------------------------------------------ motor de simulação
+
+    /** O grafo vem do mapa.json já carregado; o motor recebe só IDs, nunca o MapaView. */
+    private Map<Integer, List<Integer>> montarConexoes() {
+        Map<String, Integer> idPorCodigo = new HashMap<>();
+        for (GeometriaMapa.FormaPais f : formasPorId.values()) {
+            idPorCodigo.put(f.codigo, f.paisId);
+        }
+        Map<Integer, List<Integer>> resultado = new HashMap<>();
+        for (GeometriaMapa.FormaPais f : formasPorId.values()) {
+            List<Integer> vizinhos = new ArrayList<>();
+            for (String codigo : f.conexoes) {
+                Integer id = idPorCodigo.get(codigo);
+                if (id == null) throw new IllegalStateException("Conexão desconhecida: " + codigo);
+                vizinhos.add(id);
+            }
+            resultado.put(f.paisId, vizinhos);
+        }
+        return resultado;
+    }
+
+    private void configurarMotor() {
+        try {
+            List<Estrategia> estrategias = new EstrategiaService().listarEstrategias();
+            motor = new MotorSimulacao(paisesPorId, montarConexoes(), estrategias);
+            temporizador = new ControladorTemporalSimulacao(
+                    motor,
+                    SessaoPartida::obterEstadoPartida,
+                    this::aoConcluirCiclo,
+                    ConfiguracaoSimulacao.SEGUNDOS_POR_CICLO);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Falha ao configurar motor da simulação", e);
+        }
+    }
+
+    /** Invocado pelo onUpdate(tpf) da LudopatiaApp a cada frame do FXGL. */
+    public void aoAtualizar(double tpf) {
+        if (temporizador == null || !temporizador.isExecutando()) return;
+        try {
+            temporizador.atualizar(tpf);
+        } catch (RuntimeException e) {
+            temporizador.pausar();
+            System.err.println("Motor pausado devido a uma falha no ciclo: " + e.getMessage());
+            e.printStackTrace();
+            FXGL.getDialogService().showMessageBox(
+                    "A simulação foi pausada após uma falha. Consulte o console.");
+        }
+    }
+
+    /**
+     * Um ciclo é calculado em memória no game loop e persistido fora da thread
+     * JavaFX. Enquanto há gravação pendente, o temporizador fica suspenso.
+     * A sessão e a interface só recebem o novo estado após o commit.
+     */
+    private void aoConcluirCiclo(ResultadoCiclo resultado) {
+        EstadoPartida antes = SessaoPartida.obterEstadoPartida();
+        temporizador.pausar();
+        ioSimulacao.execute(() -> {
+            try {
+                partidaService.salvarPartida(resultado.estadoAtualizado());
+                EstadoPartida persistido = partidaService.recuperarPartida(
+                        resultado.estadoAtualizado().getPartida().getId());
+                Platform.runLater(() -> {
+                    if (SessaoPartida.obterEstadoPartida() != antes) {
+                        // Outra sessão foi carregada enquanto o banco persistia.
+                        temporizador.encerrar();
+                        return;
+                    }
+                    SessaoPartida.definirEstadoPartidaAtual(persistido);
+                    atualizarInterfaceSimulacao(persistido);
+                    for (var evento : resultado.expansoes()) {
+                        mapa.animarExpansao(evento.idPaisOrigem(), evento.idPaisDestino(),
+                                () -> mapa.definirAtivo(evento.idPaisDestino(), true));
+                    }
+                    if (persistido.getPartida().getStatus() != StatusPartida.EM_ANDAMENTO) {
+                        temporizador.encerrar();
+                        FXGL.getDialogService().showMessageBox(
+                                persistido.getPartida().getStatus() == StatusPartida.VITORIA
+                                        ? "Partida encerrada: condição de vitória atingida."
+                                        : "Partida encerrada: limite de ciclos atingido.");
+                    } else {
+                        temporizador.retomar();
+                    }
+                });
+            } catch (SQLException | RuntimeException e) {
+                Platform.runLater(() -> {
+                    temporizador.pausar();
+                    System.err.println("Falha ao persistir ciclo: " + e.getMessage());
+                    e.printStackTrace();
+                    FXGL.getDialogService().showMessageBox(
+                            "O motor foi pausado porque não foi possível salvar o ciclo.");
+                });
+            }
+        });
+    }
+
+    /** Data derivada do ciclo persistido: não usa o relógio do computador. */
+    private void atualizarDataPartida(int ciclo) {
+        if (ciclo < 0 || ciclo > ConfiguracaoSimulacao.CICLOS_MAXIMOS) {
+            throw new IllegalArgumentException("Ciclo fora do intervalo da partida: " + ciclo);
+        }
+        gameDateValue.setText(DATA_INICIAL.plusDays(ciclo).format(FORMATO_DATA));
+    }
+
+    private void atualizarInterfaceSimulacao(EstadoPartida estado) {
+        Partida partida = estado.getPartida();
+        atualizarDataPartida(partida.getCiclo());
+        FXGL.set("valorCiclo", partida.getCiclo());
+        FXGL.set("valorInfluencia", partida.getValorInfluencia());
+        FXGL.set("numApostadores", estado.getNumApostadores());
+        countryReachedNumber.setText(Long.toString(estado.getNumPaisesAtivos()));
+        totalPlayersNumber.setText(NumberFormat.getIntegerInstance(PT_BR)
+                .format(estado.getNumApostadores()));
+
+        // Intensidade visual = proporção histórica de exposição (EX acumulado / N).
+        // Países inativos permanecem apagados; nenhuma intensidade é inventada.
+        for (PartidaPais p : estado.getPaises()) {
+            Pais catalogo = paisesPorId.get(p.getIdPais());
+            double intensidade = p.getNumExpostosAcumulado()
+                    / (double) catalogo.getPopulacaoTotal();
+            mapa.definirIntensidade(p.getIdPais(), intensidade);
+            mapa.definirAtivo(p.getIdPais(), p.isAtivo());
+        }
+        Integer idSelecionado = mapa.getPaisSelecionado();
+        if (idSelecionado != null) {
+            Pais selecionado = paisesPorId.get(idSelecionado);
+            if (selecionado != null) preencherPainel(selecionado, formasPorId.get(idSelecionado));
+        }
     }
 
     // ------------------------------------------------------------------ navegação entre abas

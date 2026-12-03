@@ -93,6 +93,8 @@ public class PartidaService {
                             0,
                             0,
                             0,
+                            0,       // exposição acumulada
+                            false,   // país não ativado
                             null
                     );
 
@@ -300,7 +302,15 @@ public class PartidaService {
                     marcoDao.registrar(conquista);
                 }
 
-                // 8. Confirma o salvamento completo.
+                // 8. Avalia marcos após salvar os novos países e estratégias.
+                // A recompensa de Influência é transacional com o estado.
+                // Quem chamou salvarPartida deve recarregar o estado após o
+                // commit caso precise das recompensas recém-concedidas.
+                new MarcoInfluenciaService(connection).avaliarEConceder(
+                        idPartida, partida.getCiclo(),
+                        Math.toIntExact(estado.getNumPaisesAtivos()));
+
+                // 9. Confirma o salvamento completo.
                 connection.commit();
 
             } catch (SQLException | RuntimeException e) {
