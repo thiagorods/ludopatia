@@ -1,0 +1,255 @@
+00:10:02.323 [main                     ] DEBUG Logger               - Configured Logger
+00:10:02.332 [main                     ] DEBUG GameApplication      - Logging settings
+Title: Ludopatia
+Version: 0.0
+Width: 1536
+Height: 864
+Fullscreen: true
+Intro: false
+Profiling: false
+Single step:false
+App Mode: DEVELOPER
+Menu Key: ESCAPE
+Stage Style: DECORATED
+Scene Factory: class com.ludopatia.game.menu.LudopatiaSceneFactory
+
+00:10:02.987 [JavaFX Application Thread] DEBUG FXGLApplication      - Initializing FXGL
+00:10:02.993 [JavaFX Application Thread] INFO  Engine               - FXGL-21 (28.12.2023 13.35) on WINDOWS (J:21.0.10 FX:21.0.11)
+00:10:02.993 [JavaFX Application Thread] DEBUG Engine               - JRE Vendor Name: JetBrains s.r.o.
+00:10:02.994 [JavaFX Application Thread] DEBUG Engine               - Running on OS: Windows 11 version 10.0
+00:10:02.994 [JavaFX Application Thread] DEBUG Engine               - Architecture: amd64
+00:10:02.994 [JavaFX Application Thread] INFO  Engine               - Source code and latest versions at: https://github.com/AlmasB/FXGL
+00:10:02.994 [JavaFX Application Thread] INFO  Engine               -       Ask questions and discuss at: https://github.com/AlmasB/FXGL/discussions
+00:10:02.994 [JavaFX Application Thread] INFO  Engine               -              Join the FXGL chat at: https://gitter.im/AlmasB/FXGL
+00:10:03.145 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Creating a JavaFX scene
+00:10:03.199 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Target settings size: 1536.0 x 864.0
+00:10:03.199 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Scaled scene size:    1536.0 x 864.0
+00:10:03.199 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Scaled ratio: (1.0, 1.0)
+00:10:03.200 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Set initial scene to FXGLStartupScene
+00:10:03.205 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Opening main window
+00:10:03.284 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Window border size: (14.4000244140625, 37.5999755859375)
+00:10:03.284 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Scaled size: 1536.0 x 864.0
+00:10:03.284 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Scaled ratio: (1.0, 1.0)
+00:10:03.284 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Scene size: 1536.0 x 864.0
+00:10:03.285 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Stage size: 1550.4000244140625 x 901.5999755859375
+00:10:03.361 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Going fullscreen
+00:10:03.371 [FXGL Background Thread 1 ] DEBUG Engine               - Initializing environment variables
+00:10:03.426 [FXGL Background Thread 1 ] DEBUG FXGLAssetLoaderServi - User app class for loading assets: class com.ludopatia.game.LudopatiaApp
+00:10:03.426 [FXGL Background Thread 1 ] DEBUG GameApplicationServi - Applying CSS: fxgl_dark.css
+00:10:03.427 [FXGL Background Thread 1 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/ui/css/fxgl_dark.css
+00:10:03.474 [FXGL Background Thread 1 ] DEBUG GameApplicationServi - Initializing application scenes
+00:10:03.523 [FXGL Background Thread 1 ] DEBUG GameWorld            - Game world initialized
+00:10:03.572 [FXGL Background Thread 1 ] DEBUG PhysicsWorld         - Physics world initialized: appHeight=864, physics.ppm=50,0
+00:10:03.573 [FXGL Background Thread 1 ] DEBUG PhysicsWorld         - Using strategy: BRUTE_FORCE
+00:10:03.575 [FXGL Background Thread 1 ] DEBUG GameScene            - Game scene initialized: 1536x864
+00:10:03.685 [FXGL Background Thread 1 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/textures/pause_menu_bg.png
+00:10:03.704 [FXGL Background Thread 1 ] DEBUG GameApplicationServi - Application scenes initialized
+00:10:03.716 [FXGL Background Thread 1 ] DEBUG SystemBundleService  - Loading FXGL system data
+00:10:03.719 [FXGL Background Thread 1 ] DEBUG FileSystemAccess     - Reading from: C:\Users\thiag\OneDrive\Documentos\BCC\APS\Ludopatia\ludopatia\system\fxgl.bundle
+00:10:03.723 [FXGL Background Thread 1 ] DEBUG SystemBundleService  - Bundle FXGL: {}
+00:10:03.723 [FXGL Background Thread 1 ] DEBUG UpdaterService       - Checking for updates
+00:10:03.727 [FXGL Background Thread 4 ] DEBUG FXGLApplication      - Loading fonts
+00:10:03.728 [FXGL Background Thread 1 ] DEBUG FXGLApplication      - Loading default localization
+00:10:03.728 [FXGL Background Thread 4 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/ui/fonts/VarelaRound-Regular.ttf
+00:10:03.729 [FXGL Background Thread 1 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/languages/english.lang
+00:10:03.740 [FXGL Background Thread 1 ] INFO  FXGLApplication      - FXGL initialization took: 0,369 sec
+00:10:03.741 [JavaFX Application Thread] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/textures/fxgl_icon.png
+00:10:03.744 [FXGL Background Thread 4 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/ui/fonts/Abel-Regular.ttf
+00:10:03.753 [FXGL Background Thread 4 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/ui/fonts/TerminalLandMono-Regular.otf
+00:10:03.760 [JavaFX Application Thread] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/textures/fxgl_default_cursor.png
+00:10:03.762 [FXGL Background Thread 4 ] DEBUG FXGLAssetLoaderServi - Loading from file system: jar:file:/C:/Users/thiag/.m2/repository/com/github/almasb/fxgl/21/fxgl-21.jar!/fxglassets/ui/fonts/Courier-Prime.ttf
+00:10:03.770 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Screenshot - CTRL+8
+00:10:03.771 [JavaFX Application Thread] DEBUG Input                - Registered new binding: System info dump - CTRL+9
+00:10:03.771 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Restart - CTRL+R
+00:10:03.771 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Toggle Debug Camera - CTRL+7
+00:10:03.774 [JavaFX Application Thread] DEBUG LoopRunner           - Starting loop
+00:10:03.775 [JavaFX Application Thread] DEBUG LoopRunner           - Initializing JavaFX AnimationTimerLoop
+00:10:03.778 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:10:03.783 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from FXGLStartupScene and adding to FXGLMainMenuDummyScene
+00:10:03.784 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLStartupScene -> FXGLMainMenuDummyScene
+00:10:03.784 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: LudopatiaMainMenu
+00:10:03.784 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:10:03.799 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from FXGLMainMenuDummyScene and adding to LudopatiaMainMenu
+00:10:03.800 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLMainMenuDummyScene -> LudopatiaMainMenu
+00:10:03.998 [JavaFX Application Thread] DEBUG FXGLApplication      - Registering font factories with UI factory
+00:10:03.999 [FXGL Background Thread 2 ] INFO  UpdaterService       - Your current version:  21
+00:10:03.999 [FXGL Background Thread 2 ] INFO  UpdaterService       - Latest stable version: 25
+00:10:06.198 [JavaFX Application Thread] DEBUG Menu                 - fireNewGame()
+00:10:06.198 [JavaFX Application Thread] DEBUG GameApplicationServi - Starting new game
+00:10:06.198 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Pop state: LudopatiaMainMenu
+00:10:06.198 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:10:06.199 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from LudopatiaMainMenu and adding to FXGLMainMenuDummyScene
+00:10:06.199 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLMainMenuDummyScene <- LudopatiaMainMenu
+00:10:06.199 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:10:06.203 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from FXGLMainMenuDummyScene and adding to FXGLLoadingScene
+00:10:06.203 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLMainMenuDummyScene -> FXGLLoadingScene
+00:10:06.203 [JavaFX Application Thread] DEBUG GameApplicationServi - Clearing previous game
+00:10:06.203 [JavaFX Application Thread] DEBUG GameScene            - Clearing game scene
+00:10:06.204 [JavaFX Application Thread] DEBUG GameWorld            - Clearing game world
+00:10:06.204 [JavaFX Application Thread] DEBUG PhysicsWorld         - Clearing physics world
+00:10:06.205 [FXGL Background Thread 2 ] DEBUG FXGLApplication      - Initializing game
+00:10:06.505 [FXGL Background Thread 2 ] INFO  FXGLApplication      - Game initialization took: 0,301 sec
+00:10:06.507 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:10:06.531 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from FXGLLoadingScene and adding to GameScene
+00:10:06.531 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLLoadingScene -> GameScene
+00:10:06.726 [FXGL Background Thread 3 ] DEBUG Engine               - Logging environment variables
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - achievements: []
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - actualHeight: 864.0
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - actualHeightProperty: ReadOnlyDoubleProperty [value: 864.0]
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - actualWidth: 1536.0
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - actualWidthProperty: ReadOnlyDoubleProperty [value: 1536.0]
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - appIcon: fxgl_icon.png
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - applicationMode: DEVELOPER
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - cSSList: [fxgl_dark.css]
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - collisionDetectionStrategy: BRUTE_FORCE
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - configClass: Optional.empty
+00:10:06.727 [FXGL Background Thread 3 ] DEBUG Engine               - credits: []
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - defaultCursor: CursorInfo(imageName=fxgl_default_cursor.png, hotspotX=7.0, hotspotY=6.0)
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - devBBoxColorProperty: ObjectProperty [value: 0xff0000ff]
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - devEnableDebugCameraProperty: BooleanProperty [value: false]
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - devSensorColorProperty: ObjectProperty [value: 0xffff00ff]
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - devShowBBoxProperty: BooleanProperty [value: false]
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - devShowPositionProperty: BooleanProperty [value: false]
+00:10:06.729 [FXGL Background Thread 3 ] DEBUG Engine               - enabledMenuItems: []
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - engineServices: [class com.almasb.fxgl.app.services.FXGLAssetLoaderService, class com.almasb.fxgl.app.FXGLApplication$GameApplicationService, class com.almasb.fxgl.app.services.FXGLDialogService, class com.almasb.fxgl.app.services.IOTaskExecutorService, class com.almasb.fxgl.io.FileSystemService, class com.almasb.fxgl.localization.LocalizationService, class com.almasb.fxgl.app.services.SystemBundleService, class com.almasb.fxgl.profile.SaveLoadService, class com.almasb.fxgl.ui.FXGLUIFactoryServiceProvider, class com.almasb.fxgl.ui.FXGLDialogFactoryServiceProvider, class com.almasb.fxgl.audio.AudioPlayer, class com.almasb.fxgl.notification.impl.NotificationServiceProvider, class com.almasb.fxgl.achievement.AchievementService, class com.almasb.fxgl.cutscene.CutsceneService, class com.almasb.fxgl.minigames.MiniGameService, class com.almasb.fxgl.net.NetService, class com.almasb.fxgl.app.services.UpdaterService, class com.almasb.fxgl.dev.DevService]
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fontGame: Abel-Regular.ttf
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fontMono: TerminalLandMono-Regular.otf
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fontSizeScaleUI: 1.0
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fontText: Courier-Prime.ttf
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fontUI: VarelaRound-Regular.ttf
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - fullScreen: BooleanProperty [value: true]
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - gameDifficulty: MEDIUM
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - gameDifficultyProperty: ObjectProperty [value: MEDIUM]
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - globalMusicVolume: 0.5
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - globalMusicVolumeProperty: DoubleProperty [value: 0.5]
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - globalSoundVolume: 0.5
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - globalSoundVolumeProperty: DoubleProperty [value: 0.5]
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - height: 864
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - is3D: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isAndroid: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isBrowser: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isClickFeedbackEnabled: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isCloseConfirmation: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isDesktop: true
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isDeveloperMenuEnabled: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isEmbedded: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isEntityPreloadEnabled: true
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isExperimentalTiledLargeMap: false
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isFileSystemWriteAllowed: true
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isFullScreenAllowed: true
+00:10:06.730 [FXGL Background Thread 3 ] DEBUG Engine               - isFullScreenFromStart: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isGameMenuEnabled: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isIOS: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isIntroEnabled: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isLinux: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isMac: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isMainMenuEnabled: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isManualResizeEnabled: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isMobile: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isNative: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isPauseMusicWhenMinimized: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isPreserveResizeRatio: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isProfilingEnabled: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isScaleAffectedOnResize: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isSingleStep: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isUserProfileEnabled: false
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - isWindows: true
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - language: ObjectProperty [value: ENGLISH]
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - menuKey: ESCAPE
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - mouseSensitivity: 0.2
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - notificationViewClass: class com.almasb.fxgl.notification.view.XboxNotificationView
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - pixelsPerMeter: 50.0
+00:10:06.731 [FXGL Background Thread 3 ] DEBUG Engine               - platform: WINDOWS
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - prefHeightProperty: ReadOnlyDoubleProperty [value: 864.0]
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - prefWidthProperty: ReadOnlyDoubleProperty [value: 1536.0]
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - profileDir: profiles/
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - profileName: StringProperty [value: DEFAULT]
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - randomSeed: -1
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - runtimeInfo: RuntimeInfo(platform=WINDOWS, version=21, build=28.12.2023 13.35)
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - saveFileExt: sav
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - scaledHeightProp$fxgl: DoubleProperty [bound, value: 864.0]
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - scaledWidthProp$fxgl: DoubleProperty [bound, value: 1536.0]
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - sceneFactory: com.ludopatia.game.menu.LudopatiaSceneFactory@71a34a19
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - secondsIn24h: 60
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - soundMenuBack: menu/back.wav
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - soundMenuPress: menu/press.wav
+00:10:06.732 [FXGL Background Thread 3 ] DEBUG Engine               - soundMenuSelect: menu/select.wav
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - soundNotification: core/notification.wav
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - stageStyle: DECORATED
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - supportedLanguages: [ENGLISH, FRENCH, GERMAN, HUNGARIAN, RUSSIAN]
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - ticksPerSecond: -1
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - title: Ludopatia
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - urlGithub: https://github.com/AlmasB/FXGL
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - urlLeaderboard: http://fxgl-top.herokuapp.com/
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - urlPOM: https://raw.githubusercontent.com/AlmasB/FXGL/release/README.md
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - userAppClass: class com.ludopatia.game.LudopatiaApp
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - version: 0.0
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - versionCheckDays: 7
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - width: 1536
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - Logging services
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.services.FXGLAssetLoaderService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.FXGLApplication$GameApplicationService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.services.FXGLDialogService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.services.IOTaskExecutorService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.io.FileSystemService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.localization.LocalizationService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.services.SystemBundleService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.profile.SaveLoadService
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.ui.FXGLUIFactoryServiceProvider
+00:10:06.733 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.ui.FXGLDialogFactoryServiceProvider
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.audio.AudioPlayer
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.notification.impl.NotificationServiceProvider
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.achievement.AchievementService
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.cutscene.CutsceneService
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.minigames.MiniGameService
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.net.NetService
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.app.services.UpdaterService
+00:10:06.734 [FXGL Background Thread 3 ] DEBUG Engine               - class com.almasb.fxgl.dev.DevService
+00:12:11.686 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: DialogSubScene
+00:12:11.686 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:11.687 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from GameScene and adding to DialogSubScene
+00:12:11.687 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - GameScene -> DialogSubScene
+00:12:12.464 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Pop state: DialogSubScene
+00:12:12.464 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:12.464 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from DialogSubScene and adding to GameScene
+00:12:12.465 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - GameScene <- DialogSubScene
+00:12:23.217 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: SimpleGameMenu
+00:12:23.217 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:23.218 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from GameScene and adding to SimpleGameMenu
+00:12:23.218 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - GameScene -> SimpleGameMenu
+00:12:23.908 [JavaFX Application Thread] DEBUG Menu                 - fireExitToMainMenu()
+00:12:23.909 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: DialogSubScene
+00:12:23.909 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:23.909 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from SimpleGameMenu and adding to DialogSubScene
+00:12:23.909 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - SimpleGameMenu -> DialogSubScene
+00:12:24.586 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Pop state: DialogSubScene
+00:12:24.587 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:24.587 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from DialogSubScene and adding to SimpleGameMenu
+00:12:24.587 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - SimpleGameMenu <- DialogSubScene
+00:12:24.587 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Pop state: SimpleGameMenu
+00:12:24.587 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:24.587 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from SimpleGameMenu and adding to GameScene
+00:12:24.587 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - GameScene <- SimpleGameMenu
+00:12:24.587 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:24.592 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from GameScene and adding to FXGLMainMenuDummyScene
+00:12:24.592 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - GameScene -> FXGLMainMenuDummyScene
+00:12:24.592 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: LudopatiaMainMenu
+00:12:24.592 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:24.596 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from FXGLMainMenuDummyScene and adding to LudopatiaMainMenu
+00:12:24.596 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - FXGLMainMenuDummyScene -> LudopatiaMainMenu
+00:12:25.436 [JavaFX Application Thread] DEBUG Menu                 - fireExit()
+00:12:25.436 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Push state: DialogSubScene
+00:12:25.436 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:25.437 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from LudopatiaMainMenu and adding to DialogSubScene
+00:12:25.437 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - LudopatiaMainMenu -> DialogSubScene
+00:12:25.873 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Pop state: DialogSubScene
+00:12:25.873 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+00:12:25.873 [JavaFX Application Thread] DEBUG GameApplicationServi - Removing overlay from DialogSubScene and adding to LudopatiaMainMenu
+00:12:25.873 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - LudopatiaMainMenu <- DialogSubScene
+00:12:25.873 [JavaFX Application Thread] DEBUG FXGLApplication      - Exiting FXGL
+00:12:25.873 [JavaFX Application Thread] DEBUG LoopRunner           - Stopping loop
+00:12:25.874 [JavaFX Application Thread] DEBUG SystemBundleService  - Saving FXGL system data
+00:12:25.875 [JavaFX Application Thread] DEBUG FileSystemAccess     - Writing to: C:\Users\thiag\OneDrive\Documentos\BCC\APS\Ludopatia\ludopatia\system\fxgl.bundle
+00:12:25.877 [JavaFX Application Thread] DEBUG Async                - Shutting down background threads
+00:12:25.877 [JavaFX Application Thread] DEBUG PrimaryStageWindow   - Closing main window
+00:12:25.894 [JavaFX Application Thread] DEBUG Logger               - Closing Logger

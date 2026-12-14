@@ -8,59 +8,247 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Tela de estratégias: a árvore e o painel lateral ocupam espaços independentes. -->
-<VBox styleClass="strategies-panel" stylesheets="@../css/strategies-view.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ludopatia.game.controller.StrategiesViewController">
+<VBox styleClass="strategies-panel"
+      stylesheets="@../css/strategies-view.css"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ludopatia.game.controller.StrategiesViewController">
+
+   <!-- =====================================
+        CABEÇALHO DA TELA
+        ===================================== -->
+
    <HBox styleClass="strategies-heading">
+
       <Region styleClass="strategies-accent" />
-      <Label styleClass="strategies-title" text="ÁRVORE DE ESTRATÉGIAS" />
+
+      <Label styleClass="strategies-title"
+             text="ÁRVORE DE ESTRATÉGIAS" />
+
    </HBox>
 
-   <HBox fx:id="strategyTabs" styleClass="strategy-tabs" />
+   <!-- Abas dos tipos de estratégia -->
 
-   <HBox styleClass="strategy-content" minHeight="0.0" VBox.vgrow="ALWAYS">
-      <StackPane fx:id="treeViewport" styleClass="strategy-viewport" minWidth="0.0" minHeight="0.0" HBox.hgrow="ALWAYS" />
+   <HBox fx:id="strategyTabs"
+         styleClass="strategy-tabs" />
 
-      <VBox fx:id="detailsPanel" styleClass="strategy-details" visible="false" managed="false" minWidth="310.0" prefWidth="350.0" maxWidth="350.0" minHeight="0.0">
-         <HBox alignment="CENTER_LEFT" spacing="8">
-            <Region styleClass="strategy-detail-accent" />
-            <Label styleClass="strategy-detail-heading" text="ESTRATÉGIA EM FOCO" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
-            <Button styleClass="strategy-close" text="×" accessibleText="Fechar detalhes da estratégia" onAction="#onFecharDetalhes" />
+   <!-- =====================================
+        ÁREA PRINCIPAL
+        ===================================== -->
+
+   <HBox styleClass="strategy-content"
+         minHeight="0.0"
+         VBox.vgrow="ALWAYS">
+
+      <!-- Árvore de estratégias -->
+
+      <StackPane fx:id="treeViewport"
+                 styleClass="strategy-viewport"
+                 minWidth="0.0"
+                 minHeight="0.0"
+                 HBox.hgrow="ALWAYS" />
+
+      <!-- =====================================
+           PAINEL DE DETALHES DA ESTRATÉGIA
+           ===================================== -->
+
+      <VBox fx:id="detailsPanel"
+            styleClass="strategy-details"
+            visible="false"
+            managed="false"
+            minWidth="310.0"
+            prefWidth="350.0"
+            maxWidth="350.0"
+            minHeight="0.0">
+
+         <!-- Cabeçalho do painel -->
+
+         <HBox alignment="CENTER_LEFT"
+               spacing="8.0">
+
+            <Label styleClass="strategy-detail-heading"
+                   text="DETALHES DA ESTRATÉGIA"
+                   maxWidth="Infinity"
+                   HBox.hgrow="ALWAYS" />
+
+            <Button styleClass="strategy-close"
+                    text="×"
+                    accessibleText="Fechar detalhes da estratégia"
+                    onAction="#onFecharDetalhes" />
+
          </HBox>
-         <Region styleClass="strategy-detail-divider" />
 
-         <ScrollPane fx:id="detailsScroll" styleClass="strategy-detail-scroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" minHeight="0.0" VBox.vgrow="ALWAYS">
+         <Region styleClass="strategy-detail-header-divider" />
+
+         <!-- Conteúdo com rolagem -->
+
+         <ScrollPane fx:id="detailsScroll"
+                     styleClass="strategy-detail-scroll"
+                     fitToWidth="true"
+                     hbarPolicy="NEVER"
+                     vbarPolicy="AS_NEEDED"
+                     minHeight="0.0"
+                     VBox.vgrow="ALWAYS">
+
             <content>
-               <VBox styleClass="strategy-detail-body" minWidth="0.0">
-                  <Label fx:id="selectedCategory" styleClass="strategy-detail-category" wrapText="true" maxWidth="Infinity" />
-                  <Label fx:id="selectedTitle" styleClass="strategy-detail-title" wrapText="true" maxWidth="Infinity" minHeight="-1.0" />
-                  <Region styleClass="strategy-detail-divider" />
-                  <Label styleClass="strategy-section-label" text="O QUE É ESTA ESTRATÉGIA?" wrapText="true" />
-                  <Label fx:id="selectedDescription" styleClass="strategy-detail-text" wrapText="true" maxWidth="Infinity" minHeight="-1.0" />
-                  <VBox styleClass="strategy-context-card">
-                     <Label styleClass="strategy-section-label" text="CONTEXTO DA SIMULAÇÃO" wrapText="true" />
-                     <Label fx:id="selectedContext" styleClass="strategy-context-text" wrapText="true" maxWidth="Infinity" minHeight="-1.0" />
+
+               <VBox styleClass="strategy-detail-body"
+                     minWidth="0.0">
+
+                  <!-- Identificação da estratégia -->
+
+                  <VBox styleClass="strategy-identity">
+
+                     <Label fx:id="selectedTitle"
+                            styleClass="strategy-detail-title"
+                            wrapText="true"
+                            minWidth="0.0"
+                            maxWidth="Infinity"
+                            minHeight="-Infinity"
+                            maxHeight="Infinity" />
+
+                     <Label fx:id="selectedCategory"
+                            styleClass="strategy-detail-category"
+                            wrapText="true"
+                            minHeight="-Infinity" />
+
+                     <Label fx:id="selectedDescription"
+                            styleClass="strategy-detail-text"
+                            wrapText="true"
+                            maxWidth="Infinity"
+                            minHeight="-Infinity" />
+
                   </VBox>
+
                   <Region styleClass="strategy-detail-divider" />
-                  <HBox spacing="10" alignment="CENTER_LEFT">
-                     <VBox styleClass="strategy-value-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                        <Label styleClass="strategy-value-caption" text="CUSTO VIRTUAL" />
-                        <Label fx:id="selectedCost" styleClass="strategy-value-number" text="—" />
-                        <Label styleClass="strategy-value-caption" text="Influência" />
-                     </VBox>
-                     <VBox styleClass="strategy-value-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                        <Label styleClass="strategy-value-caption" text="SALDO VIRTUAL" />
-                        <Label fx:id="selectedBalance" styleClass="strategy-value-number" text="—" />
-                        <Label styleClass="strategy-value-caption" text="Influência" />
-                     </VBox>
-                  </HBox>
-                  <Label styleClass="strategy-section-label" text="SITUAÇÃO" />
-                  <Label fx:id="selectedStatus" styleClass="strategy-status" wrapText="true" maxWidth="Infinity" minHeight="-1.0" />
+
+                  <!-- =====================================
+                       EFEITOS
+                       ===================================== -->
+
+                  <VBox styleClass="strategy-detail-section">
+
+                     <HBox styleClass="strategy-section-heading">
+
+                        <Label text="ϟ"
+                               styleClass="strategy-section-icon" />
+
+                        <Label text="EFEITOS"
+                               styleClass="strategy-section-label" />
+
+                     </HBox>
+
+                     <!-- Efeitos preenchidos pelo controller -->
+
+                     <VBox fx:id="selectedEffects"
+                           styleClass="strategy-effects-list"
+                           minWidth="0.0" />
+
+                     <!-- Informação temporária até o ajuste F01.1 -->
+
+                     <Label text="Efeitos cadastrados. Os valores individuais ainda não são aplicados diretamente pelo motor."
+                            styleClass="strategy-detail-note"
+                            wrapText="true"
+                            maxWidth="Infinity"
+                            minHeight="-Infinity" />
+
+                  </VBox>
+
+                  <Region styleClass="strategy-detail-divider" />
+
+                  <!-- =====================================
+                       PRÉ-REQUISITOS
+                       ===================================== -->
+
+                  <VBox styleClass="strategy-detail-section">
+
+                     <HBox styleClass="strategy-section-heading">
+
+                        <Label text="⛨"
+                               styleClass="strategy-section-icon" />
+
+                        <Label text="PRÉ-REQUISITOS"
+                               styleClass="strategy-section-label" />
+
+                     </HBox>
+
+                     <!-- Pré-requisitos preenchidos pelo controller -->
+
+                     <VBox fx:id="selectedRequirements"
+                           styleClass="strategy-requirements-list"
+                           minWidth="0.0" />
+
+                  </VBox>
+
+                  <Region styleClass="strategy-detail-divider" />
+
+                  <!-- =====================================
+                       CUSTO
+                       ===================================== -->
+
+                  <VBox styleClass="strategy-detail-section">
+
+                     <HBox styleClass="strategy-section-heading">
+
+                        <Label text="★"
+                               styleClass="strategy-section-icon" />
+
+                        <Label text="CUSTO"
+                               styleClass="strategy-section-label" />
+
+                     </HBox>
+
+                     <HBox styleClass="strategy-value-card">
+
+                        <Label fx:id="selectedCost"
+                               styleClass="strategy-value-number"
+                               text="—" />
+
+                        <Label styleClass="strategy-value-caption"
+                               text="Influência" />
+
+                     </HBox>
+
+                  </VBox>
+
                </VBox>
+
             </content>
+
          </ScrollPane>
-         <Region styleClass="strategy-detail-divider" />
-         <Button fx:id="activateButton" styleClass="strategy-activate" text="Ativar estratégia" maxWidth="Infinity" disable="true" onAction="#onAtivar" />
-         <Label styleClass="strategy-footer-note" text="Recurso fictício da simulação educativa." wrapText="true" maxWidth="Infinity" />
+
+         <!-- =====================================
+              ATIVAÇÃO DA ESTRATÉGIA
+              ===================================== -->
+
+         <VBox styleClass="strategy-action-area">
+
+            <!-- Exibido apenas quando necessário -->
+
+            <Label fx:id="selectedStatus"
+                   styleClass="strategy-status"
+                   visible="false"
+                   managed="false"
+                   wrapText="true"
+                   maxWidth="Infinity"
+                   minHeight="-Infinity" />
+
+            <Button fx:id="activateButton"
+                    styleClass="strategy-activate"
+                    text="▶  ATIVAR ESTRATÉGIA"
+                    maxWidth="Infinity"
+                    disable="true"
+                    onAction="#onAtivar" />
+
+            <Label styleClass="strategy-footer-note"
+                   text="Recurso fictício da simulação educativa."
+                   wrapText="true"
+                   maxWidth="Infinity" />
+
+         </VBox>
+
       </VBox>
+
    </HBox>
+
 </VBox>

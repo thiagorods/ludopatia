@@ -26,6 +26,7 @@
          <HBox styleClass="header-content">
 
             <!-- Identidade do jogo -->
+
             <HBox styleClass="game-brand">
                <ImageView fitHeight="76.0" fitWidth="76.0" preserveRatio="true">
                   <image>
@@ -41,6 +42,7 @@
             </HBox>
 
             <!-- Indicadores globais -->
+
             <HBox styleClass="global-statistics">
 
                <HBox styleClass="stat-item">
@@ -72,29 +74,31 @@
                      <Label fx:id="totalPlayersNumber" styleClass="stat-value" text="-" />
                   </VBox>
                </HBox>
+
                <Region styleClass="stat-separator" />
+
                <HBox styleClass="stat-item">
-                  <children>
-                     <ImageView fitHeight="36.0" fitWidth="47.0" preserveRatio="true">
-                        <image>
-                           <Image url="@../../assets/images/icon-influencia.png" />
-                        </image>
-                     </ImageView>
-                     <VBox styleClass="stat-text">
-                        <children>
-                           <Label styleClass="stat-label" text="INFLUÊNCIA" />
-                           <Label fx:id="totalInfluenceNumber" styleClass="stat-value" text="-" />
-                        </children>
-                     </VBox>
-                  </children>
+                  <ImageView fitHeight="36.0" fitWidth="47.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../../assets/images/icon-influencia.png" />
+                     </image>
+                  </ImageView>
+
+                  <VBox styleClass="stat-text">
+                     <Label styleClass="stat-label" text="INFLUÊNCIA" />
+
+                     <Label fx:id="totalInfluenceNumber" styleClass="stat-value" text="-" />
+                  </VBox>
                </HBox>
 
             </HBox>
 
             <!-- Espaçamento flexível -->
+
             <Region HBox.hgrow="ALWAYS" />
 
             <!-- Data do jogo -->
+
             <HBox styleClass="game-date">
                <ImageView fitHeight="42.0" fitWidth="42.0" preserveRatio="true">
                   <image>
@@ -120,13 +124,18 @@
    <center>
       <StackPane styleClass="game-area">
 
-         <!-- Fundo do mapa -->
+         <!-- Mapa interativo -->
+
          <Pane fx:id="mapContainer" styleClass="map-background" />
 
-         <!-- Tela de estratégias: alternada com o mapa pelo menu lateral (fica abaixo do menu) -->
+         <!-- Tela de estratégias -->
+
          <fx:include fx:id="strategiesView" source="strategies-view.fxml" />
 
-         <!-- Menu lateral -->
+         <!-- =====================================
+              MENU LATERAL
+              ===================================== -->
+
          <VBox fx:id="sideMenu" styleClass="side-menu" StackPane.alignment="TOP_LEFT">
 
             <StackPane.margin>
@@ -134,8 +143,10 @@
             </StackPane.margin>
 
             <HBox fx:id="sideMenuMapOption" onMouseClicked="#onMapaButtonClicked">
+
                <Label styleClass="menu-icon" text="◎" />
                <Label styleClass="menu-label" text="MAPA GLOBAL" />
+
                <styleClass>
                   <String fx:value="menu-option" />
                   <String fx:value="menu-option-active" />
@@ -143,142 +154,182 @@
             </HBox>
 
             <HBox fx:id="sideMenuStrategiesOption" onMouseClicked="#onEstrategiasButtonClicked" styleClass="menu-option">
+
                <Label styleClass="menu-icon" text="♠" />
                <Label styleClass="menu-label" text="ESTRATÉGIAS" />
             </HBox>
 
-            <HBox fx:id="sideMenuResourcesOption" onMouseClicked="#onRecursosButtonClicked" styleClass="menu-option">
-               <Label styleClass="menu-icon" text="♦" />
-               <Label styleClass="menu-label" text="RECURSOS" />
-            </HBox>
-
          </VBox>
 
-         <!-- Painel de informações do país -->
-         <VBox fx:id="countryPanel" managed="false" styleClass="country-panel" visible="false" StackPane.alignment="TOP_RIGHT">
+         <!-- =====================================
+              PAINÉIS SOBREPOSTOS À DIREITA
+              ===================================== -->
+
+         <VBox alignment="TOP_RIGHT" fillWidth="false" maxWidth="-Infinity" pickOnBounds="false" prefWidth="320.0" spacing="10.0" StackPane.alignment="TOP_RIGHT">
 
             <StackPane.margin>
                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
             </StackPane.margin>
 
-            <Label styleClass="panel-title" text="PAÍS EM FOCO" />
+            <!-- =====================================
+                 PAINEL DO PAÍS
+                 ===================================== -->
 
-            <Region styleClass="panel-divider" />
+            <VBox fx:id="countryPanel" managed="false" maxHeight="-Infinity" minHeight="-Infinity" styleClass="country-panel" visible="false">
 
-            <HBox styleClass="country-heading">
-               <ImageView fx:id="countryFlag" fitHeight="28.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" styleClass="country-flag">
-                  <image>
-                     <Image url="@../../assets/images/main/default-country.png" />
-                  </image>
-               </ImageView>
-               <VBox>
-                  <Label fx:id="countryName" styleClass="country-name" text="PAÍS" wrapText="true" />
-                  <Label fx:id="countryStatus" styleClass="country-status" text="STATUS" />
-               </VBox>
-            </HBox>
+               <Label styleClass="panel-title" text="PAÍS EM FOCO" />
 
-            <Label fx:id="countryDescription" styleClass="country-description" text="Descrição do País" wrapText="true" />
+               <Region styleClass="panel-divider" />
 
-            <Region styleClass="panel-divider" />
+               <HBox styleClass="country-heading">
+                  <ImageView fx:id="countryFlag" fitHeight="28.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" styleClass="country-flag">
+                     <image>
+                        <Image url="@../../assets/images/main/default-country.png" />
+                     </image>
+                  </ImageView>
 
-            <HBox styleClass="country-data-row">
-               <Label text="POPULAÇÃO" />
-               <Label fx:id="countryPopulation" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <VBox>
+                     <Label fx:id="countryName" styleClass="country-name" text="PAÍS" wrapText="true" />
 
-            <Region styleClass="panel-divider" />
+                     <Label fx:id="countryStatus" styleClass="country-status" text="STATUS" />
+                  </VBox>
+               </HBox>
 
-            <Label styleClass="section-label" text="ATRIBUTOS FIXOS" />
+               <Label fx:id="countryDescription" styleClass="country-description" text="Descrição do País" wrapText="true" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Acessibilidade" />
-               <Label fx:id="attrAcessibilidade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <Region styleClass="panel-divider" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Receptividade" />
-               <Label fx:id="attrReceptividade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <HBox styleClass="country-data-row">
+                  <Label text="POPULAÇÃO" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Vulnerabilidade" />
-               <Label fx:id="attrVulnerabilidade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <Label fx:id="countryPopulation" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
 
-            <HBox styleClass="country-data-row">
-               <Label text="Resistência" />
-               <Label fx:id="attrResistencia" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <Region styleClass="panel-divider" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Bônus de Expansão" />
-               <Label fx:id="attrBonusExpansao" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <Label styleClass="section-label" text="ATRIBUTOS FIXOS" />
 
-            <Label styleClass="section-label" text="ATRIBUTOS DINÂMICOS" />
+               <HBox styleClass="country-data-row">
+                  <Label text="Acessibilidade" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Não Expostos" />
-               <Label fx:id="dynNaoExpostos" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <Label fx:id="attrAcessibilidade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
 
-            <HBox styleClass="country-data-row">
-               <Label text="Expostos" />
-               <Label fx:id="dynExpostos" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <HBox styleClass="country-data-row">
+                  <Label text="Receptividade" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Jogadores" />
-               <Label fx:id="dynJogadores" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <Label fx:id="attrReceptividade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
 
-            <HBox styleClass="country-data-row">
-               <Label text="Jogadores Recorrentes" />
-               <Label fx:id="dynRecorrentes" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <HBox styleClass="country-data-row">
+                  <Label text="Vulnerabilidade" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Jogadores em Risco" />
-               <Label fx:id="dynEmRisco" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <Label fx:id="attrVulnerabilidade" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
 
-            <HBox styleClass="country-data-row">
-               <Label text="Recuperados" />
-               <Label fx:id="dynRecuperados" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+               <HBox styleClass="country-data-row">
+                  <Label text="Resistência" />
 
-            <HBox styleClass="country-data-row">
-               <Label text="Em Falência" />
-               <Label fx:id="dynFalencia" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
-            </HBox>
+                  <Label fx:id="attrResistencia" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
 
-            <HBox fx:id="initialCountryOption" onMouseClicked="#onEscolherPaisInicialButtonClicked" styleClass="details-button">
-               <Label text="ESCOLHER PAÍS" />
-               <Label text="›" />
-            </HBox>
+               <HBox styleClass="country-data-row">
+                  <Label text="Bônus de Expansão" />
+
+                  <Label fx:id="attrBonusExpansao" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <Label styleClass="section-label" text="ATRIBUTOS DINÂMICOS" />
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Não Expostos" />
+
+                  <Label fx:id="dynNaoExpostos" maxWidth="Infinity" styleClass="data-value" text="—" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Expostos" />
+
+                  <Label fx:id="dynExpostos" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Jogadores" />
+
+                  <Label fx:id="dynJogadores" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Jogadores Recorrentes" />
+
+                  <Label fx:id="dynRecorrentes" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Jogadores em Risco" />
+
+                  <Label fx:id="dynEmRisco" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Recuperados" />
+
+                  <Label fx:id="dynRecuperados" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox styleClass="country-data-row">
+                  <Label text="Em Falência" />
+
+                  <Label fx:id="dynFalencia" maxWidth="Infinity" styleClass="data-value" text="0" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox fx:id="initialCountryOption" onMouseClicked="#onEscolherPaisInicialButtonClicked" styleClass="details-button">
+
+                  <Label text="ESCOLHER PAÍS" />
+                  <Label text="›" />
+               </HBox>
+
+            </VBox>
+
+            <!-- Espaço flexível: mantém as notícias na parte inferior. -->
+
+            <Region maxHeight="Infinity" minHeight="0.0" mouseTransparent="true" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+
+            <!-- =====================================
+                 PAINEL DE NOTÍCIAS
+                 ===================================== -->
+
+            <VBox fx:id="newsPanel" alignment="TOP_LEFT" maxHeight="-Infinity" styleClass="news-panel">
+
+               <HBox styleClass="news-heading">
+
+                  <Region styleClass="news-accent" />
+
+                  <Label styleClass="news-title" text="NOTÍCIAS" />
+
+                  <Region HBox.hgrow="ALWAYS" />
+
+                  <Button fx:id="newsToggleButton" onAction="#onAlternarNoticias" styleClass="news-toggle" text="Recolher" />
+
+               </HBox>
+
+               <ScrollPane fx:id="newsScroll" fitToWidth="true" focusTraversable="false" hbarPolicy="NEVER" maxHeight="-Infinity" minHeight="0.0" prefHeight="125.0" styleClass="news-scroll" vbarPolicy="AS_NEEDED">
+
+                  <content>
+                     <VBox fx:id="newsItems" maxWidth="Infinity" minWidth="0.0" spacing="6.0">
+
+                        <Label styleClass="news-text" text="As notícias aparecem após o início da simulação." wrapText="true" />
+
+                     </VBox>
+                  </content>
+
+               </ScrollPane>
+
+            </VBox>
 
          </VBox>
 
       </StackPane>
    </center>
-
-   <!-- As notícias ficam fora do mapa, em uma faixa própria do BorderPane. -->
-   <bottom>
-      <VBox fx:id="newsPanel" alignment="TOP_LEFT" spacing="8.0" minWidth="0.0" maxWidth="Infinity" styleClass="news-panel">
-         <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="news-heading">
-            <Region styleClass="news-accent" />
-            <Label styleClass="news-title" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="CENTRAL DE NOTÍCIAS" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="newsToggleButton" text="Recolher" onAction="#onAlternarNoticias" styleClass="news-toggle" style="-fx-font-size: 16px;" />
-         </HBox>
-         <ScrollPane fx:id="newsScroll" prefHeight="164.0" minHeight="0.0" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" focusTraversable="false" styleClass="news-scroll" VBox.vgrow="ALWAYS">
-            <content>
-               <VBox fx:id="newsItems" spacing="8.0" minWidth="0.0" maxWidth="Infinity">
-                  <Label styleClass="news-text" style="-fx-font-size: 24px;" text="As notícias aparecem após o início da simulação." wrapText="true" />
-               </VBox>
-            </content>
-         </ScrollPane>
-      </VBox>
-   </bottom>
 
 </BorderPane>

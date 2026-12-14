@@ -1,7 +1,10 @@
+
 /* =========================================
    TELA DE ESTRATÉGIAS
-   Cores por tipo de estratégia (id do tipo): 1 Publicidade, 2 Plataforma, 3 Resistência.
-   Cada classe .strategy-type-N define variáveis usadas por abas, nós e ligações.
+
+   1 - Publicidade
+   2 - Plataforma
+   3 - Resistência
    ========================================= */
 
 .strategy-type-1 {
@@ -26,7 +29,7 @@
 }
 
 /* =========================================
-   PAINEL
+   PAINEL PRINCIPAL
    ========================================= */
 
 .strategies-panel {
@@ -49,6 +52,7 @@
     -fx-pref-width: 3px;
     -fx-min-width: 3px;
     -fx-max-width: 3px;
+
     -fx-pref-height: 24px;
     -fx-min-height: 24px;
     -fx-max-height: 24px;
@@ -63,7 +67,7 @@
 }
 
 /* =========================================
-   ABAS (uma por tipo de estratégia)
+   ABAS
    ========================================= */
 
 .strategy-tabs {
@@ -121,19 +125,17 @@
     -fx-fill: transparent;
 }
 
-/* origem adquirida, destino ainda não: caminho aberto */
 .strategy-link-open {
     -fx-stroke: -tipo-borda;
 }
 
-/* os dois lados adquiridos */
 .strategy-link-active {
     -fx-stroke: -tipo-brilho;
     -fx-stroke-width: 2.2px;
 }
 
 /* =========================================
-   NÓS (hexágonos)
+   NÓS DA ÁRVORE
    ========================================= */
 
 .strategy-hex {
@@ -146,21 +148,21 @@
     -fx-stroke: #F1F3F5;
 }
 
-/* disponível: pode ser adquirida agora */
 .strategy-node-available .strategy-hex {
     -fx-fill: -tipo-fundo;
     -fx-stroke: -tipo-cor;
 }
 
-/* adquirida */
 .strategy-node-active .strategy-hex {
     -fx-fill: -tipo-borda;
     -fx-stroke: -tipo-brilho;
     -fx-stroke-width: 2.4px;
-    -fx-effect: dropshadow(gaussian, -tipo-brilho, 14, 0.25, 0, 0);
+
+    -fx-effect: dropshadow(
+        gaussian, -tipo-brilho, 14, 0.25, 0, 0
+    );
 }
 
-/* bloqueada */
 .strategy-node-locked {
     -fx-opacity: 0.5;
 }
@@ -191,155 +193,362 @@
     -fx-font-weight: bold;
 }
 
-/* Painel lateral de inspeção: a árvore ocupa o espaço restante. */
+.strategy-node-selected .strategy-hex {
+    -fx-stroke: #F1F3F5;
+    -fx-stroke-width: 3px;
+}
+
+/* =========================================
+   ÁREA DE CONTEÚDO
+   ========================================= */
+
 .strategy-content {
     -fx-spacing: 14px;
     -fx-alignment: TOP_LEFT;
 }
+
+/* =========================================
+   PAINEL DE DETALHES DA ESTRATÉGIA
+   ========================================= */
+
 .strategy-details {
-    -fx-background-color: #030B10;
+    -fx-background-color: #101010;
+
     -fx-border-color: -tipo-borda;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 16px;
-    -fx-spacing: 13px;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+
+    -fx-padding: 18px 20px;
+    -fx-spacing: 12px;
+
     -fx-alignment: TOP_LEFT;
 }
-.strategy-detail-accent {
-    -fx-background-color: -tipo-brilho;
-    -fx-min-width: 4px;
-    -fx-pref-width: 4px;
-    -fx-max-width: 4px;
-    -fx-min-height: 24px;
-    -fx-max-height: 24px;
-    -fx-background-radius: 2px;
-}
+
+/* Cabeçalho */
+
 .strategy-detail-heading {
-    -fx-text-fill: #D5E1E9;
-    -fx-font-size: 15px;
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
+
 .strategy-close {
-    -fx-background-color: #182831;
-    -fx-background-radius: 4px;
-    -fx-text-fill: #E2EAF0;
-    -fx-font-size: 22px;
-    -fx-padding: 0 10px 2px 10px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 3px;
+
+    -fx-text-fill: #9A9A9A;
+    -fx-font-size: 20px;
+
+    -fx-padding: 0 5px;
     -fx-cursor: hand;
 }
-.strategy-close:hover { -fx-background-color: #344B59; }
-.strategy-detail-divider {
-    -fx-background-color: #263A46;
+
+.strategy-close:hover {
+    -fx-background-color: -tipo-fundo;
+    -fx-text-fill: -tipo-brilho;
+}
+
+/* Divisória principal */
+
+.strategy-detail-header-divider {
+    -fx-background-color: -tipo-borda;
+
     -fx-min-height: 1px;
     -fx-pref-height: 1px;
     -fx-max-height: 1px;
 }
-.strategy-detail-scroll, .strategy-detail-scroll > .viewport {
+
+/* Divisórias internas */
+
+.strategy-detail-divider {
+    -fx-background-color: #292929;
+
+    -fx-min-height: 1px;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+}
+
+/* =========================================
+   ÁREA DE ROLAGEM
+   ========================================= */
+
+.strategy-detail-scroll,
+.strategy-detail-scroll > .viewport {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0;
 }
+
 .strategy-detail-scroll .scroll-bar:vertical {
-    -fx-background-color: #101D25;
-    -fx-pref-width: 9px;
-}
-.strategy-detail-scroll .scroll-bar .thumb {
-    -fx-background-color: #435A67;
-    -fx-background-radius: 5px;
-}
-.strategy-detail-body {
-    -fx-spacing: 14px;
-    -fx-padding: 2px 5px 4px 0;
-    -fx-alignment: TOP_LEFT;
-}
-.strategy-detail-category {
-    -fx-text-fill: -tipo-brilho;
-    -fx-background-color: -tipo-fundo;
-    -fx-background-radius: 4px;
-    -fx-border-color: -tipo-borda;
-    -fx-border-radius: 4px;
-    -fx-padding: 7px 10px;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-}
-.strategy-detail-title {
-    -fx-text-fill: #F1F3F5;
-    -fx-font-size: 25px;
-    -fx-font-weight: bold;
-    -fx-line-spacing: 3px;
-}
-.strategy-section-label {
-    -fx-text-fill: #B7C8D2;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
-}
-.strategy-detail-text {
-    -fx-text-fill: #E1E8ED;
-    -fx-font-size: 18px;
-    -fx-line-spacing: 4px;
-}
-.strategy-context-card {
-    -fx-background-color: #13232C;
-    -fx-background-radius: 5px;
-    -fx-padding: 12px;
-    -fx-spacing: 8px;
-    -fx-border-color: -tipo-borda transparent transparent transparent;
-    -fx-border-width: 2px 0 0 0;
-}
-.strategy-context-text {
-    -fx-text-fill: #C5D4DE;
-    -fx-font-size: 16px;
-    -fx-line-spacing: 3px;
-}
-.strategy-value-card {
-    -fx-background-color: #13232C;
-    -fx-background-radius: 5px;
-    -fx-padding: 10px;
-    -fx-spacing: 4px;
-    -fx-alignment: CENTER_LEFT;
-}
-.strategy-value-caption {
-    -fx-text-fill: #B7C8D2;
-    -fx-font-size: 12px;
-}
-.strategy-value-number {
-    -fx-text-fill: #F2C230;
-    -fx-font-size: 27px;
-    -fx-font-weight: bold;
-}
-.strategy-status {
-    -fx-text-fill: #F0C47B;
-    -fx-font-size: 16px;
-    -fx-line-spacing: 3px;
-    -fx-background-color: #18242B;
-    -fx-background-radius: 4px;
-    -fx-padding: 10px;
-}
-.strategy-status-ok { -fx-text-fill: #8DE3AE; }
-.strategy-activate {
-    -fx-background-color: -tipo-fundo;
-    -fx-border-color: -tipo-brilho;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
-    -fx-text-fill: #F1F3F5;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-min-height: 46px;
-    -fx-padding: 10px 12px;
-    -fx-cursor: hand;
-}
-.strategy-activate:hover { -fx-background-color: -tipo-borda; }
-.strategy-activate:disabled { -fx-opacity: 0.65; -fx-cursor: default; }
-.strategy-footer-note {
-    -fx-text-fill: #9BAFBE;
-    -fx-font-size: 12px;
-    -fx-alignment: CENTER;
-    -fx-text-alignment: center;
+    -fx-background-color: #171717;
+    -fx-pref-width: 7px;
 }
 
-/* O contorno indica qual nó está sendo inspecionado. */
-.strategy-node-selected .strategy-hex {
-    -fx-stroke: #F1F3F5;
-    -fx-stroke-width: 3px;
+.strategy-detail-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #454545;
+    -fx-background-radius: 4px;
+}
+
+.strategy-detail-scroll .scroll-bar:vertical .increment-button,
+.strategy-detail-scroll .scroll-bar:vertical .decrement-button {
+    -fx-padding: 0;
+}
+
+.strategy-detail-scroll .scroll-bar:vertical .increment-arrow,
+.strategy-detail-scroll .scroll-bar:vertical .decrement-arrow {
+    -fx-padding: 0;
+}
+
+.strategy-detail-body {
+    -fx-spacing: 16px;
+    -fx-padding: 3px 5px 4px 0;
+    -fx-alignment: TOP_LEFT;
+}
+
+/* =========================================
+   IDENTIFICAÇÃO DA ESTRATÉGIA
+   ========================================= */
+
+.strategy-identity {
+    -fx-spacing: 9px;
+    -fx-alignment: TOP_LEFT;
+    -fx-fill-width: true;
+}
+
+.strategy-detail-title {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.strategy-detail-category {
+    -fx-text-fill: #F1F3F5;
+
+    -fx-background-color: -tipo-fundo;
+    -fx-border-color: -tipo-borda;
+    -fx-border-width: 1px;
+
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+
+    -fx-padding: 3px 8px;
+
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+
+    -fx-max-width: -fx-pref-width;
+}
+
+.strategy-detail-text {
+    -fx-text-fill: #A3A3A3;
+    -fx-font-size: 12px;
+    -fx-line-spacing: 2px;
+}
+
+/* =========================================
+   SEÇÕES INTERNAS
+   ========================================= */
+
+.strategy-detail-section {
+    -fx-spacing: 9px;
+    -fx-alignment: TOP_LEFT;
+}
+
+.strategy-section-heading {
+    -fx-spacing: 9px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.strategy-section-icon {
+    -fx-text-fill: #D4B82B;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+
+    -fx-min-width: 15px;
+}
+
+.strategy-section-label {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   EFEITOS
+   ========================================= */
+
+.strategy-effects-list {
+    -fx-spacing: 6px;
+}
+
+.strategy-effect-row {
+    -fx-spacing: 8px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.strategy-effect-name {
+    -fx-text-fill: #A3A3A3;
+    -fx-font-size: 12px;
+}
+
+.strategy-effect-icon {
+    -fx-font-size: 12px;
+    -fx-min-width: 14px;
+}
+
+.strategy-effect-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* Aumento do valor */
+
+.strategy-effect-positive {
+    -fx-text-fill: #559E73;
+}
+
+/* Redução do valor */
+
+.strategy-effect-negative {
+    -fx-text-fill: #D65B63;
+}
+
+/* Avisos e informações complementares */
+
+.strategy-detail-note {
+    -fx-text-fill: #909090;
+    -fx-font-size: 10px;
+    -fx-line-spacing: 1px;
+}
+
+/* =========================================
+   PRÉ-REQUISITOS
+   ========================================= */
+
+.strategy-requirements-list {
+    -fx-spacing: 6px;
+}
+
+.strategy-requirement-row {
+    -fx-spacing: 8px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.strategy-requirement-name {
+    -fx-text-fill: #BDBDBD;
+    -fx-font-size: 12px;
+}
+
+.strategy-requirement-icon {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-min-width: 14px;
+}
+
+.strategy-requirement-met {
+    -fx-text-fill: #559E73;
+}
+
+.strategy-requirement-pending {
+    -fx-text-fill: #D65B63;
+}
+
+/* =========================================
+   CUSTO
+   ========================================= */
+
+.strategy-value-card {
+    -fx-background-color: #292E38;
+    -fx-background-radius: 3px;
+
+    -fx-border-color: #353C47;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+
+    -fx-padding: 12px;
+    -fx-spacing: 9px;
+
+    -fx-pref-width: 145px;
+    -fx-max-width: 145px;
+
+    -fx-alignment: CENTER_LEFT;
+}
+
+.strategy-value-number {
+    -fx-text-fill: #E1E5EA;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.strategy-value-caption {
+    -fx-text-fill: #A3A8B0;
+    -fx-font-size: 10px;
+}
+
+/* =========================================
+   ÁREA DE ATIVAÇÃO
+   ========================================= */
+
+.strategy-action-area {
+    -fx-spacing: 8px;
+    -fx-alignment: TOP_CENTER;
+}
+
+.strategy-status {
+    -fx-text-fill: #F0C47B;
+    -fx-font-size: 11px;
+    -fx-line-spacing: 2px;
+
+    -fx-background-color: #1B1B1B;
+    -fx-background-radius: 3px;
+
+    -fx-padding: 7px 9px;
+}
+
+.strategy-status-ok {
+    -fx-text-fill: #559E73;
+}
+
+/* Botão principal */
+
+.strategy-activate {
+    -fx-background-color: -tipo-borda;
+    -fx-background-radius: 3px;
+
+    -fx-border-color: transparent;
+    -fx-border-radius: 3px;
+    -fx-border-width: 1px;
+
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+
+    -fx-min-height: 42px;
+    -fx-padding: 10px 12px;
+
+    -fx-cursor: hand;
+}
+
+.strategy-activate:hover {
+    -fx-background-color: -tipo-cor;
+}
+
+.strategy-activate:pressed {
+    -fx-background-color: -tipo-fundo;
+    -fx-border-color: -tipo-brilho;
+}
+
+.strategy-activate:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.strategy-footer-note {
+    -fx-text-fill: #858585;
+    -fx-font-size: 9px;
+
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
 }

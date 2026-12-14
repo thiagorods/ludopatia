@@ -1,4 +1,3 @@
-
 /* =========================================
    CONFIGURAÇÕES GERAIS
    ========================================= */
@@ -132,8 +131,10 @@
 }
 
 /*
- * O mapa interativo (MapaView) é criado por código e inserido dentro do Pane "mapContainer".
- * Ele não pinta fundo próprio: o oceano é o fundo do .map-background acima.
+ * O mapa interativo (MapaView) é criado por código
+ * e inserido dentro do Pane "mapContainer".
+ * Ele não pinta fundo próprio: o oceano é o fundo
+ * do .map-background acima.
  */
 
 .map-view {
@@ -213,7 +214,7 @@
     -fx-min-width: 230px;
     -fx-max-width: 230px;
 
-    /* Altura calculada pelo conteúdo (antes era fixa em 530px). */
+    /* Altura calculada pelo conteúdo. */
 
     -fx-padding: 13px 15px;
     -fx-spacing: 7px;
@@ -275,7 +276,8 @@
     -fx-font-size: 10px;
     -fx-padding: 2px 0 4px 0;
 
-    /* Bloco fixo de 3 linhas: texto maior termina em reticências (o texto completo está na dica). */
+    /* Bloco fixo de três linhas. */
+
     -fx-alignment: TOP_LEFT;
     -fx-pref-height: 42px;
     -fx-min-height: 42px;
@@ -338,77 +340,137 @@
    PAINEL DE NOTÍCIAS
    ========================================= */
 
-/* Faixa de largura total, separada do mapa. */
 .news-panel {
-    -fx-padding: 10px 24px 12px 24px;
+    -fx-pref-width: 320px;
+    -fx-max-width: 320px;
+
+    -fx-padding: 10px 12px;
     -fx-spacing: 8px;
-    -fx-background-color: #030B10;
-    -fx-border-color: #A70F1B transparent transparent transparent;
-    -fx-border-width: 2px 0 0 0;
+
+    -fx-background-color: rgba(3, 11, 16, 0.96);
+    -fx-background-radius: 5px;
+
+    -fx-border-color: #72202A;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
 }
+
+/* Cabeçalho do painel */
 
 .news-heading {
     -fx-alignment: CENTER_LEFT;
-    -fx-spacing: 12px;
+    -fx-spacing: 8px;
+
     -fx-padding: 0 0 6px 0;
+
+    -fx-border-color: transparent transparent #263A46 transparent;
+    -fx-border-width: 0 0 1px 0;
 }
 
 .news-accent {
-    -fx-pref-width: 5px;
-    -fx-min-width: 5px;
-    -fx-max-width: 5px;
-    -fx-pref-height: 30px;
+    -fx-pref-width: 3px;
+    -fx-min-width: 3px;
+    -fx-max-width: 3px;
+
+    -fx-pref-height: 16px;
+    -fx-max-height: 16px;
+
     -fx-background-color: #FF2633;
+    -fx-background-radius: 2px;
 }
 
 .news-title {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 28px;
+    -fx-text-fill: #C5D4DE;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
 
+/* Botão de expandir e recolher notícias */
+
 .news-toggle {
-    -fx-background-color: #263D4B;
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 16px;
-    -fx-padding: 6px 16px;
+    -fx-text-fill: #B9C7D1;
+    -fx-font-size: 10px;
+
+    -fx-background-color: #162630;
+    -fx-background-radius: 3px;
+
+    -fx-border-color: #263D4B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+
+    -fx-padding: 3px 8px;
     -fx-cursor: hand;
 }
-.news-toggle:hover { -fx-background-color: #344B59; }
+
+.news-toggle:hover {
+    -fx-background-color: #263D4B;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Área de rolagem das notícias */
 
 .news-scroll {
     -fx-background-color: transparent;
-    -fx-padding: 0;
     -fx-background-insets: 0;
-}
-.news-scroll > .viewport { -fx-background-color: transparent; }
-.news-scroll .scroll-bar:vertical {
-    -fx-background-color: #101E27;
-    -fx-pref-width: 16px;
-}
-.news-scroll .scroll-bar:vertical .thumb {
-    -fx-background-color: #587282;
-    -fx-background-radius: 5px;
+
+    -fx-padding: 0;
 }
 
-.news-item {
-    -fx-spacing: 5px;
-    -fx-padding: 10px 16px;
+.news-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.news-scroll .scroll-bar:vertical {
     -fx-background-color: #101E27;
-    -fx-background-radius: 5px;
+    -fx-pref-width: 7px;
+}
+
+.news-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #587282;
+    -fx-background-radius: 4px;
+}
+
+.news-scroll .scroll-bar:vertical .increment-button,
+.news-scroll .scroll-bar:vertical .decrement-button {
+    -fx-padding: 0;
+}
+
+.news-scroll .scroll-bar:vertical .increment-arrow,
+.news-scroll .scroll-bar:vertical .decrement-arrow {
+    -fx-padding: 0;
+}
+
+/* Cartão individual de notícia */
+
+.news-item {
+    -fx-spacing: 4px;
+    -fx-padding: 8px 10px;
+
+    -fx-background-color: #101E27;
+    -fx-background-radius: 3px;
+
     -fx-border-color: transparent transparent transparent #A70F1B;
     -fx-border-width: 0 0 0 3px;
 }
+
+/* Título da notícia */
+
 .news-text {
-    -fx-text-fill: #FFFFFF;
-    -fx-font-size: 24px;
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
+
+/* Descrição da notícia */
+
 .news-description {
-    -fx-text-fill: #D9E6EE;
-    -fx-font-size: 18px;
+    -fx-text-fill: #B9C7D1;
+    -fx-font-size: 10px;
 }
+
+/* Data da notícia */
+
 .news-time {
-    -fx-text-fill: #B9CAD5;
-    -fx-font-size: 16px;
+    -fx-text-fill: #9BAFBE;
+    -fx-font-size: 9px;
 }
