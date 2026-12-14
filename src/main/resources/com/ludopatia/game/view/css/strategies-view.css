@@ -190,3 +190,156 @@
     -fx-font-size: 9px;
     -fx-font-weight: bold;
 }
+
+/* Painel lateral de inspeção: a árvore ocupa o espaço restante. */
+.strategy-content {
+    -fx-spacing: 14px;
+    -fx-alignment: TOP_LEFT;
+}
+.strategy-details {
+    -fx-background-color: #030B10;
+    -fx-border-color: -tipo-borda;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 16px;
+    -fx-spacing: 13px;
+    -fx-alignment: TOP_LEFT;
+}
+.strategy-detail-accent {
+    -fx-background-color: -tipo-brilho;
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-max-width: 4px;
+    -fx-min-height: 24px;
+    -fx-max-height: 24px;
+    -fx-background-radius: 2px;
+}
+.strategy-detail-heading {
+    -fx-text-fill: #D5E1E9;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.strategy-close {
+    -fx-background-color: #182831;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #E2EAF0;
+    -fx-font-size: 22px;
+    -fx-padding: 0 10px 2px 10px;
+    -fx-cursor: hand;
+}
+.strategy-close:hover { -fx-background-color: #344B59; }
+.strategy-detail-divider {
+    -fx-background-color: #263A46;
+    -fx-min-height: 1px;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+}
+.strategy-detail-scroll, .strategy-detail-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.strategy-detail-scroll .scroll-bar:vertical {
+    -fx-background-color: #101D25;
+    -fx-pref-width: 9px;
+}
+.strategy-detail-scroll .scroll-bar .thumb {
+    -fx-background-color: #435A67;
+    -fx-background-radius: 5px;
+}
+.strategy-detail-body {
+    -fx-spacing: 14px;
+    -fx-padding: 2px 5px 4px 0;
+    -fx-alignment: TOP_LEFT;
+}
+.strategy-detail-category {
+    -fx-text-fill: -tipo-brilho;
+    -fx-background-color: -tipo-fundo;
+    -fx-background-radius: 4px;
+    -fx-border-color: -tipo-borda;
+    -fx-border-radius: 4px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.strategy-detail-title {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 3px;
+}
+.strategy-section-label {
+    -fx-text-fill: #B7C8D2;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.strategy-detail-text {
+    -fx-text-fill: #E1E8ED;
+    -fx-font-size: 18px;
+    -fx-line-spacing: 4px;
+}
+.strategy-context-card {
+    -fx-background-color: #13232C;
+    -fx-background-radius: 5px;
+    -fx-padding: 12px;
+    -fx-spacing: 8px;
+    -fx-border-color: -tipo-borda transparent transparent transparent;
+    -fx-border-width: 2px 0 0 0;
+}
+.strategy-context-text {
+    -fx-text-fill: #C5D4DE;
+    -fx-font-size: 16px;
+    -fx-line-spacing: 3px;
+}
+.strategy-value-card {
+    -fx-background-color: #13232C;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px;
+    -fx-spacing: 4px;
+    -fx-alignment: CENTER_LEFT;
+}
+.strategy-value-caption {
+    -fx-text-fill: #B7C8D2;
+    -fx-font-size: 12px;
+}
+.strategy-value-number {
+    -fx-text-fill: #F2C230;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+.strategy-status {
+    -fx-text-fill: #F0C47B;
+    -fx-font-size: 16px;
+    -fx-line-spacing: 3px;
+    -fx-background-color: #18242B;
+    -fx-background-radius: 4px;
+    -fx-padding: 10px;
+}
+.strategy-status-ok { -fx-text-fill: #8DE3AE; }
+.strategy-activate {
+    -fx-background-color: -tipo-fundo;
+    -fx-border-color: -tipo-brilho;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-min-height: 46px;
+    -fx-padding: 10px 12px;
+    -fx-cursor: hand;
+}
+.strategy-activate:hover { -fx-background-color: -tipo-borda; }
+.strategy-activate:disabled { -fx-opacity: 0.65; -fx-cursor: default; }
+.strategy-footer-note {
+    -fx-text-fill: #9BAFBE;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+}
+
+/* O contorno indica qual nó está sendo inspecionado. */
+.strategy-node-selected .strategy-hex {
+    -fx-stroke: #F1F3F5;
+    -fx-stroke-width: 3px;
+}

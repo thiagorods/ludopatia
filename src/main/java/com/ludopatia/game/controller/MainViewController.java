@@ -8,6 +8,8 @@ import com.ludopatia.game.engine.ResultadoCiclo;
 import com.ludopatia.game.infrastructure.model.entities.Estrategia;
 import com.ludopatia.game.infrastructure.model.entities.StatusPartida;
 import com.ludopatia.game.service.EstrategiaService;
+import com.ludopatia.game.service.NoticiaService;
+import com.ludopatia.game.service.NoticiaService.NoticiaExibida;
 import com.ludopatia.game.infrastructure.model.entities.EstadoPartida;
 import com.ludopatia.game.infrastructure.model.entities.Pais;
 import com.ludopatia.game.infrastructure.model.entities.Partida;
@@ -25,7 +27,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -83,6 +87,9 @@ public class MainViewController {
     @FXML private Pane mapContainer;
     @FXML private VBox countryPanel;
     @FXML private VBox newsPanel;
+    @FXML private VBox newsItems;
+    @FXML private ScrollPane newsScroll;
+    @FXML private Button newsToggleButton;
 
     /* Tela de estratégias, incluída com fx:include (fx:id="strategiesView"). O JavaFX injeta a raiz da tela em
      * strategiesView e o controller dela em strategiesViewController (fx:id + "Controller"). */
@@ -124,6 +131,9 @@ public class MainViewController {
     private MotorSimulacao motor;
     private ControladorTemporalSimulacao temporizador;
     private final PartidaService partidaService = new PartidaService();
+    private final EstrategiaService estrategiaService = new EstrategiaService();
+    private final NoticiaService noticiaService = new NoticiaService();
+    private boolean operacaoPendente;
     /** Escritas SQLite fora da JavaFX Application Thread; no máximo um ciclo pendente. */
     private final ExecutorService ioSimulacao = Executors.newSingleThreadExecutor(r -> {
         Thread worker = new Thread(r, "ludopatia-simulacao-db");
@@ -150,6 +160,7 @@ public class MainViewController {
         /* Vinculando elementos do cabeçalho com variáveis de estado da partida */
         totalInfluenceNumber.textProperty().bind(FXGL.getip("valorInfluencia").asString());
 
+        strategiesViewController.setOnAtivar(this::ativarEstrategia);
         configurarNavegacao();
     }
 
@@ -161,6 +172,7 @@ public class MainViewController {
         EstadoPartida atual = SessaoPartida.obterEstadoPartida();
         if (atual != null) {
             atualizarInterfaceSimulacao(atual);
+            exibirNoticias(carregarNoticias(atual));
             if (atual.getPartida().getStatus() == StatusPartida.EM_ANDAMENTO
                     && atual.getNumPaisesAtivos() > 0 && !temporizador.isExecutando()) {
                 temporizador.iniciar();
@@ -232,7 +244,7 @@ public class MainViewController {
 
     private void definirPainelVisivel(Node no, boolean visivel) {
         no.setVisible(visivel);
-        no.setManaged(visivel);       // oculto não ocupa espaço no StackPane
+        no.setManaged(visivel);       // oculto não ocupa espaço no layout
     }
 
     private void preencherPainel(Pais pais, GeometriaMapa.FormaPais forma) {
@@ -331,13 +343,12 @@ public class MainViewController {
                         EstadoPartida criado = partidaService.criarPartida(
                                 nomeEmpresa, idPaisSelecionado);
                         EstadoPartida inicializado = motor.inicializarPartida(criado);
-                        partidaService.salvarPartida(inicializado);
-                        // Recarregar após a avaliação transacional dos marcos.
-                        EstadoPartida persistido = partidaService.recuperarPartida(
-                                criado.getPartida().getId());
+                        // O serviço devolve o saldo e o histórico já persistidos.
+                        EstadoPartida persistido = partidaService.salvarCiclo(inicializado);
                         SessaoPartida.definirEstadoPartidaAtual(persistido);
                         FXGL.set("idPaisInicial", persistido.getPartida().getIdPaisInicial());
                         atualizarInterfaceSimulacao(persistido);
+                        exibirNoticias(carregarNoticias(persistido));
                         temporizador.iniciar();
                     } catch (SQLException | RuntimeException e) {
                         temporizador.encerrar();
@@ -388,7 +399,7 @@ public class MainViewController {
 
     /** Invocado pelo onUpdate(tpf) da LudopatiaApp a cada frame do FXGL. */
     public void aoAtualizar(double tpf) {
-        if (temporizador == null || !temporizador.isExecutando()) return;
+        if (operacaoPendente || temporizador == null || !temporizador.isExecutando()) return;
         try {
             temporizador.atualizar(tpf);
         } catch (RuntimeException e) {
@@ -408,12 +419,13 @@ public class MainViewController {
     private void aoConcluirCiclo(ResultadoCiclo resultado) {
         EstadoPartida antes = SessaoPartida.obterEstadoPartida();
         temporizador.pausar();
+        definirOperacaoPendente(true);
         ioSimulacao.execute(() -> {
             try {
-                partidaService.salvarPartida(resultado.estadoAtualizado());
-                EstadoPartida persistido = partidaService.recuperarPartida(
-                        resultado.estadoAtualizado().getPartida().getId());
+                EstadoPartida persistido = partidaService.salvarCiclo(resultado.estadoAtualizado());
+                List<NoticiaExibida> noticias = carregarNoticias(persistido);
                 Platform.runLater(() -> {
+                    definirOperacaoPendente(false);
                     if (SessaoPartida.obterEstadoPartida() != antes) {
                         // Outra sessão foi carregada enquanto o banco persistia.
                         temporizador.encerrar();
@@ -421,6 +433,7 @@ public class MainViewController {
                     }
                     SessaoPartida.definirEstadoPartidaAtual(persistido);
                     atualizarInterfaceSimulacao(persistido);
+                    exibirNoticias(noticias);
                     for (var evento : resultado.expansoes()) {
                         mapa.animarExpansao(evento.idPaisOrigem(), evento.idPaisDestino(),
                                 () -> mapa.definirAtivo(evento.idPaisDestino(), true));
@@ -437,6 +450,7 @@ public class MainViewController {
                 });
             } catch (SQLException | RuntimeException e) {
                 Platform.runLater(() -> {
+                    definirOperacaoPendente(false);
                     temporizador.pausar();
                     System.err.println("Falha ao persistir ciclo: " + e.getMessage());
                     e.printStackTrace();
@@ -461,6 +475,7 @@ public class MainViewController {
         FXGL.set("valorCiclo", partida.getCiclo());
         FXGL.set("valorInfluencia", partida.getValorInfluencia());
         FXGL.set("numApostadores", estado.getNumApostadores());
+        strategiesViewController.atualizarEstados();
         countryReachedNumber.setText(Long.toString(estado.getNumPaisesAtivos()));
         totalPlayersNumber.setText(NumberFormat.getIntegerInstance(PT_BR)
                 .format(estado.getNumApostadores()));
@@ -479,6 +494,99 @@ public class MainViewController {
             Pais selecionado = paisesPorId.get(idSelecionado);
             if (selecionado != null) preencherPainel(selecionado, formasPorId.get(idSelecionado));
         }
+    }
+
+    // ------------------------------------------------------------------ ativação de estratégias e notícias
+
+    private void definirOperacaoPendente(boolean pendente) {
+        operacaoPendente = pendente;
+        strategiesViewController.definirOperacaoPendente(pendente);
+    }
+
+    private void ativarEstrategia(Estrategia estrategia) {
+        EstadoPartida antes = SessaoPartida.obterEstadoPartida();
+        if (operacaoPendente || antes == null) return;
+        boolean estavaExecutando = temporizador.isExecutando();
+        temporizador.pausar();
+        definirOperacaoPendente(true);
+        ioSimulacao.execute(() -> {
+            try {
+                EstadoPartida persistido = estrategiaService.ativarEstrategia(
+                        antes.getPartida().getId(), estrategia.getId());
+                Platform.runLater(() -> {
+                    definirOperacaoPendente(false);
+                    if (SessaoPartida.obterEstadoPartida() != antes) return;
+                    SessaoPartida.definirEstadoPartidaAtual(persistido);
+                    atualizarInterfaceSimulacao(persistido);
+                    if (estavaExecutando && persistido.getPartida().getStatus() == StatusPartida.EM_ANDAMENTO) {
+                        temporizador.retomar();
+                    }
+                });
+            } catch (SQLException | RuntimeException e) {
+                Platform.runLater(() -> {
+                    definirOperacaoPendente(false);
+                    if (SessaoPartida.obterEstadoPartida() != antes) return;
+                    if (estavaExecutando) temporizador.retomar();
+                    String mensagem = e instanceof IllegalStateException || e instanceof IllegalArgumentException
+                            ? e.getMessage() : "Não foi possível salvar a estratégia.";
+                    System.err.println("Falha ao ativar estratégia: " + e.getMessage());
+                    FXGL.getDialogService().showMessageBox(mensagem);
+                });
+            }
+        });
+    }
+
+    private List<NoticiaExibida> carregarNoticias(EstadoPartida estado) {
+        try {
+            return noticiaService.listarRecentes(estado);
+        } catch (SQLException e) {
+            System.err.println("Falha ao carregar notícias: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private void exibirNoticias(List<NoticiaExibida> noticias) {
+        newsItems.getChildren().clear();
+        if (noticias == null || noticias.isEmpty()) {
+            Label aviso = criarTextoNoticia(noticias == null
+                    ? "Não foi possível carregar as notícias."
+                    : "Nenhuma notícia registrada ainda.", "news-text", 24);
+            newsItems.getChildren().add(aviso);
+            return;
+        }
+        for (NoticiaExibida item : noticias) {
+            Label titulo = criarTextoNoticia(item.noticia().getTitulo(), "news-text", 24);
+            titulo.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+
+            Label descricao = criarTextoNoticia(item.noticia().getDescricao(), "news-description", 18);
+            Label data = criarTextoNoticia(
+                    DATA_INICIAL.plusDays(item.ciclo()).format(FORMATO_DATA), "news-time", 16);
+
+            // A descrição fica visível no próprio cartão, sem depender de Tooltip.
+            VBox cartao = new VBox(titulo, descricao, data);
+            cartao.getStyleClass().add("news-item");
+            cartao.setMinHeight(VBox.USE_PREF_SIZE);
+            newsItems.getChildren().add(cartao);
+        }
+    }
+
+    private Label criarTextoNoticia(String texto, String classe, int tamanho) {
+        Label label = new Label(texto);
+        label.getStyleClass().add(classe);
+        // Estilo direto garante que o tamanho não dependa de uma regra genérica de Label.
+        label.setStyle("-fx-font-size: " + tamanho + "px;");
+        label.setWrapText(true);
+        label.setMinWidth(0);
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.setMinHeight(Label.USE_PREF_SIZE);
+        return label;
+    }
+
+    @FXML
+    private void onAlternarNoticias() {
+        boolean mostrar = !newsScroll.isVisible();
+        definirPainelVisivel(newsScroll, mostrar);
+        newsToggleButton.setText(mostrar ? "Recolher" : "Expandir");
     }
 
     // ------------------------------------------------------------------ navegação entre abas

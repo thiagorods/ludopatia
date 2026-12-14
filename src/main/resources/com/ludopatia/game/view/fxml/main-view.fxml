@@ -2,7 +2,9 @@
 
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -257,39 +259,26 @@
 
          </VBox>
 
-         <!-- Painel de notícias -->
-         <VBox fx:id="newsPanel" alignment="CENTER_LEFT" styleClass="news-panel" StackPane.alignment="BOTTOM_RIGHT">
-
-            <StackPane.margin>
-               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-            </StackPane.margin>
-
-            <HBox styleClass="news-heading">
-               <Region styleClass="news-accent" />
-               <Label styleClass="news-title" text="ÚLTIMAS ATUALIZAÇÕES" />
-            </HBox>
-
-            <HBox styleClass="news-item">
-               <Label styleClass="news-bullet" text="•" />
-               <Label styleClass="news-text" text="Brasil teve aumento de 11,4% nos apostadores." HBox.hgrow="ALWAYS" />
-               <Label styleClass="news-time" text="14:20" />
-            </HBox>
-
-            <HBox styleClass="news-item">
-               <Label styleClass="news-bullet" text="•" />
-               <Label styleClass="news-text" text="Nova casa de aposta ativada: Betano." HBox.hgrow="ALWAYS" />
-               <Label styleClass="news-time" text="13:47" />
-            </HBox>
-
-            <HBox styleClass="news-item">
-               <Label styleClass="news-bullet" text="•" />
-               <Label styleClass="news-text" text="Alemanha registrou queda na taxa de infecção." HBox.hgrow="ALWAYS" />
-               <Label styleClass="news-time" text="12:33" />
-            </HBox>
-
-         </VBox>
-
       </StackPane>
    </center>
+
+   <!-- As notícias ficam fora do mapa, em uma faixa própria do BorderPane. -->
+   <bottom>
+      <VBox fx:id="newsPanel" alignment="TOP_LEFT" spacing="8.0" minWidth="0.0" maxWidth="Infinity" styleClass="news-panel">
+         <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="news-heading">
+            <Region styleClass="news-accent" />
+            <Label styleClass="news-title" style="-fx-font-size: 28px; -fx-font-weight: bold;" text="CENTRAL DE NOTÍCIAS" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="newsToggleButton" text="Recolher" onAction="#onAlternarNoticias" styleClass="news-toggle" style="-fx-font-size: 16px;" />
+         </HBox>
+         <ScrollPane fx:id="newsScroll" prefHeight="164.0" minHeight="0.0" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" focusTraversable="false" styleClass="news-scroll" VBox.vgrow="ALWAYS">
+            <content>
+               <VBox fx:id="newsItems" spacing="8.0" minWidth="0.0" maxWidth="Infinity">
+                  <Label styleClass="news-text" style="-fx-font-size: 24px;" text="As notícias aparecem após o início da simulação." wrapText="true" />
+               </VBox>
+            </content>
+         </ScrollPane>
+      </VBox>
+   </bottom>
 
 </BorderPane>

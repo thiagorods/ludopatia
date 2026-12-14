@@ -12,9 +12,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Polygon;
 import javafx.scene.text.TextAlignment;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -37,8 +34,6 @@ public final class NoEstrategia extends StackPane {
         }
     }
 
-    private static final Locale PT_BR = Locale.forLanguageTag("pt-BR");
-
     private final Estrategia estrategia;
     private final Tooltip dica = new Tooltip();
     private Estado estado;
@@ -50,7 +45,7 @@ public final class NoEstrategia extends StackPane {
         setPrefSize(largura, altura);
         setMinSize(largura, altura);
         setMaxSize(largura, altura);
-        setPickOnBounds(false);                 // só o hexágono recebe o mouse, não o retângulo em volta
+        setPickOnBounds(true);                  // toda a área do nó recebe o mouse
         setCursor(Cursor.HAND);
 
         Polygon hexagono = new Polygon(
@@ -61,6 +56,7 @@ public final class NoEstrategia extends StackPane {
                 largura * 0.25, altura,
                 0, altura / 2);
         hexagono.getStyleClass().add("strategy-hex");
+        hexagono.setMouseTransparent(true);
 
         Label titulo = new Label(estrategia.getTitulo());
         titulo.getStyleClass().add("strategy-node-title");
@@ -74,7 +70,7 @@ public final class NoEstrategia extends StackPane {
 
         VBox conteudo = new VBox(1, icone, titulo, custo);
         conteudo.setAlignment(Pos.CENTER);
-        conteudo.setMouseTransparent(true);     // o clique vai sempre para o hexágono
+        conteudo.setMouseTransparent(true);     // o clique vai para o próprio nó
 
         getChildren().addAll(hexagono, conteudo);
 
@@ -105,28 +101,10 @@ public final class NoEstrategia extends StackPane {
         StringBuilder sb = new StringBuilder(estrategia.getTitulo()).append("\n")
                 .append(estrategia.getDescricao()).append("\n");
 
-        StringBuilder efeitos = new StringBuilder();
-        adicionarEfeito(efeitos, "Exposição", estrategia.getValorExposicao());
-        adicionarEfeito(efeitos, "Conversão", estrategia.getValorConversao());
-        adicionarEfeito(efeitos, "Retenção", estrategia.getValorRetencao());
-        adicionarEfeito(efeitos, "Agravamento", estrategia.getValorAgravamento());
-        adicionarEfeito(efeitos, "Recuperação", estrategia.getValorRecuperacao());
-        adicionarEfeito(efeitos, "Conscientização", estrategia.getValorConscientizacao());
-        adicionarEfeito(efeitos, "Expansão", estrategia.getValorExpansao());
-        if (efeitos.length() > 0) {
-            sb.append("\nEfeitos:\n").append(efeitos);
-        }
+        sb.append("\nEfeito simulado pelo motor atual; valores individuais ainda não integrados.\n");
 
         return sb.append("\nCusto: ").append(estrategia.getCustoInfluencia()).append(" de Influência")
                 .append("\nSituação: ").append(estado.rotulo).toString();
     }
 
-    private static void adicionarEfeito(StringBuilder sb, String nome, double valor) {
-        if (valor == 0) {
-            return;
-        }
-        // valores decimais: 0,03 vira "+3%"
-        DecimalFormat formato = new DecimalFormat("+0.##;-0.##", DecimalFormatSymbols.getInstance(PT_BR));
-        sb.append(" • ").append(nome).append(" ").append(formato.format(valor * 100)).append("%\n");
-    }
 }

@@ -136,7 +136,16 @@ public class PartidaService {
      */
     public void salvarPartida(EstadoPartida estado)
             throws SQLException {
+        salvarPartida(estado, false);
+    }
 
+    /** Salva um ciclo da simulação e sua eventual notícia na mesma transação. */
+    public EstadoPartida salvarCiclo(EstadoPartida estado) throws SQLException {
+        return salvarPartida(estado, true);
+    }
+
+    private EstadoPartida salvarPartida(EstadoPartida estado, boolean gerarNoticia)
+            throws SQLException {
         Objects.requireNonNull(
                 estado,
                 "O estado da partida é obrigatório."
@@ -310,8 +319,18 @@ public class PartidaService {
                         idPartida, partida.getCiclo(),
                         Math.toIntExact(estado.getNumPaisesAtivos()));
 
-                // 9. Confirma o salvamento completo.
+                // 9. Notícias da simulação são persistidas junto ao ciclo.
+                if (gerarNoticia) {
+                    new NoticiaService().gerarSeNecessario(connection, estado);
+                }
+
+                // Recarrega antes do commit para publicar o saldo e o histórico corretos.
+                EstadoPartida persistido = gerarNoticia
+                        ? carregarEstadoPartida(connection, idPartida) : estado;
+
+                // 10. Confirma o salvamento completo.
                 connection.commit();
+                return persistido;
 
             } catch (SQLException | RuntimeException e) {
                 realizarRollback(connection, e);
@@ -363,7 +382,7 @@ public class PartidaService {
      *
      * Não abre, fecha, confirma ou desfaz a transação.
      */
-    private EstadoPartida carregarEstadoPartida(
+    EstadoPartida carregarEstadoPartida(
             Connection connection,
             long idPartida) throws SQLException {
 
