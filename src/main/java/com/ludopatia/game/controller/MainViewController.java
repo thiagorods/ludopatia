@@ -95,7 +95,7 @@ public class MainViewController {
     // -----------------------------------------------------------
 
     @FXML private Label countryReachedNumber;
-    @FXML private Label totalPlayersNumber;
+    @FXML private Label bankruptcyPercentage;
     @FXML private Label totalInfluenceNumber;
     @FXML private Label gameDateValue;
 
@@ -161,6 +161,8 @@ public class MainViewController {
 
     private final Map<Integer, Pais> paisesPorId =
             new HashMap<>();
+
+    private long populacaoGlobal;
 
     private final Map<Integer, GeometriaMapa.FormaPais> formasPorId =
             new HashMap<>();
@@ -299,6 +301,11 @@ public class MainViewController {
             for (Pais pais : new PaisService().listarPaises()) {
                 paisesPorId.put(pais.getId(), pais);
             }
+
+            populacaoGlobal = paisesPorId.values()
+                    .stream()
+                    .mapToLong(Pais::getPopulacaoTotal)
+                    .sum();
 
         } catch (SQLException e) {
 
@@ -941,9 +948,19 @@ public class MainViewController {
                 Long.toString(estado.getNumPaisesAtivos())
         );
 
-        totalPlayersNumber.setText(
-                NumberFormat.getIntegerInstance(PT_BR)
-                        .format(estado.getNumApostadores())
+        double proporcaoFalencia = populacaoGlobal > 0
+                ? estado.getNumJogadoresEmFalencia()
+                / (double) populacaoGlobal
+                : 0.0;
+
+        NumberFormat formatoPercentual =
+                NumberFormat.getPercentInstance(PT_BR);
+
+        formatoPercentual.setMinimumFractionDigits(2);
+        formatoPercentual.setMaximumFractionDigits(2);
+
+        bankruptcyPercentage.setText(
+                formatoPercentual.format(proporcaoFalencia)
         );
 
         /*

@@ -69,9 +69,11 @@
                   </ImageView>
 
                   <VBox styleClass="stat-text">
-                     <Label styleClass="stat-label" text="TOTAL DE APOSTADORES" />
+                     <Label styleClass="stat-label" text="POPULAÇÃO EM FALÊNCIA" />
 
-                     <Label fx:id="totalPlayersNumber" styleClass="stat-value" text="-" />
+                     <Label fx:id="bankruptcyPercentage"
+                            styleClass="stat-value"
+                            text="0,00%" />
                   </VBox>
                </HBox>
 
