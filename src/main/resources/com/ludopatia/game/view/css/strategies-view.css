@@ -164,7 +164,7 @@
 }
 
 .strategy-node-locked {
-    -fx-opacity: 0.5;
+    -fx-opacity: 0.70;
 }
 
 .strategy-node-locked .strategy-hex {
@@ -173,6 +173,7 @@
 }
 
 .strategy-node-glyph {
+    -fx-font-family: "Segoe UI Symbol";
     -fx-text-fill: -tipo-brilho;
     -fx-font-size: 20px;
 }
@@ -183,13 +184,13 @@
 
 .strategy-node-title {
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 9px;
+    -fx-font-size: 10px;
     -fx-font-weight: bold;
 }
 
 .strategy-node-cost {
     -fx-text-fill: #F2C230;
-    -fx-font-size: 9px;
+    -fx-font-size: 10px;
     -fx-font-weight: bold;
 }
 
@@ -216,11 +217,11 @@
 
     -fx-border-color: -tipo-borda;
     -fx-border-width: 1.5px;
-    -fx-border-radius: 0;
-    -fx-background-radius: 0;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
 
-    -fx-padding: 18px 20px;
-    -fx-spacing: 12px;
+    -fx-padding: 14px 16px;
+    -fx-spacing: 10px;
 
     -fx-alignment: TOP_LEFT;
 }
@@ -229,7 +230,7 @@
 
 .strategy-detail-heading {
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 12px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
@@ -301,7 +302,7 @@
 }
 
 .strategy-detail-body {
-    -fx-spacing: 16px;
+    -fx-spacing: 12px;
     -fx-padding: 3px 5px 4px 0;
     -fx-alignment: TOP_LEFT;
 }
@@ -318,7 +319,7 @@
 
 .strategy-detail-title {
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 23px;
+    -fx-font-size: 25px;
     -fx-font-weight: bold;
 }
 
@@ -334,15 +335,15 @@
 
     -fx-padding: 3px 8px;
 
-    -fx-font-size: 10px;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
 
     -fx-max-width: -fx-pref-width;
 }
 
 .strategy-detail-text {
-    -fx-text-fill: #A3A3A3;
-    -fx-font-size: 12px;
+    -fx-text-fill: #D0DEE7;
+    -fx-font-size: 16px;
     -fx-line-spacing: 2px;
 }
 
@@ -361,8 +362,9 @@
 }
 
 .strategy-section-icon {
+    -fx-font-family: "Segoe UI Symbol";
     -fx-text-fill: #D4B82B;
-    -fx-font-size: 15px;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
 
     -fx-min-width: 15px;
@@ -370,7 +372,7 @@
 
 .strategy-section-label {
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 12px;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
 
@@ -388,17 +390,18 @@
 }
 
 .strategy-effect-name {
-    -fx-text-fill: #A3A3A3;
-    -fx-font-size: 12px;
+    -fx-text-fill: #D0DEE7;
+    -fx-font-size: 15px;
 }
 
 .strategy-effect-icon {
-    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 14px;
     -fx-min-width: 14px;
 }
 
 .strategy-effect-value {
-    -fx-font-size: 12px;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_RIGHT;
 }
@@ -418,8 +421,8 @@
 /* Avisos e informações complementares */
 
 .strategy-detail-note {
-    -fx-text-fill: #909090;
-    -fx-font-size: 10px;
+    -fx-text-fill: #B7C6D0;
+    -fx-font-size: 13px;
     -fx-line-spacing: 1px;
 }
 
@@ -437,12 +440,13 @@
 }
 
 .strategy-requirement-name {
-    -fx-text-fill: #BDBDBD;
-    -fx-font-size: 12px;
+    -fx-text-fill: #D0DEE7;
+    -fx-font-size: 15px;
 }
 
 .strategy-requirement-icon {
-    -fx-font-size: 13px;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-min-width: 14px;
 }
@@ -467,24 +471,24 @@
     -fx-border-width: 1px;
     -fx-border-radius: 3px;
 
-    -fx-padding: 12px;
+    -fx-padding: 10px;
     -fx-spacing: 9px;
 
-    -fx-pref-width: 145px;
-    -fx-max-width: 145px;
+    -fx-pref-width: 170px;
+    -fx-max-width: 170px;
 
     -fx-alignment: CENTER_LEFT;
 }
 
 .strategy-value-number {
     -fx-text-fill: #E1E5EA;
-    -fx-font-size: 22px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
 .strategy-value-caption {
-    -fx-text-fill: #A3A8B0;
-    -fx-font-size: 10px;
+    -fx-text-fill: #C5D4DE;
+    -fx-font-size: 14px;
 }
 
 /* =========================================
@@ -498,7 +502,7 @@
 
 .strategy-status {
     -fx-text-fill: #F0C47B;
-    -fx-font-size: 11px;
+    -fx-font-size: 14px;
     -fx-line-spacing: 2px;
 
     -fx-background-color: #1B1B1B;
@@ -522,7 +526,7 @@
     -fx-border-width: 1px;
 
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 13px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 
     -fx-min-height: 42px;
@@ -546,8 +550,8 @@
 }
 
 .strategy-footer-note {
-    -fx-text-fill: #858585;
-    -fx-font-size: 9px;
+    -fx-text-fill: #AAB8C1;
+    -fx-font-size: 12px;
 
     -fx-alignment: CENTER;
     -fx-text-alignment: center;

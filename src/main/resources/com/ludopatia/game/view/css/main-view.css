@@ -210,130 +210,136 @@
    ========================================= */
 
 .country-panel {
-    -fx-pref-width: 230px;
-    -fx-min-width: 230px;
-    -fx-max-width: 230px;
+    -fx-pref-width: 360px;
+    -fx-min-width: 360px;
+    -fx-max-width: 360px;
 
-    /* Altura calculada pelo conteúdo. */
-
-    -fx-padding: 13px 15px;
+    -fx-padding: 12px 14px;
     -fx-spacing: 7px;
-
-    -fx-background-color: rgba(3, 11, 16, 0.96);
-
-    -fx-background-radius: 5px;
+    -fx-background-color: rgba(3, 11, 16, 0.98);
+    -fx-background-radius: 8px;
     -fx-border-color: #72202A;
     -fx-border-width: 1px;
-    -fx-border-radius: 5px;
+    -fx-border-radius: 8px;
 }
 
-.panel-title {
-    -fx-text-fill: #C5D4DE;
-    -fx-font-size: 12px;
+.country-panel .panel-title {
+    -fx-text-fill: #F1F3F5;
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
 
-.panel-divider {
+.country-panel .panel-divider {
     -fx-pref-height: 1px;
     -fx-min-height: 1px;
     -fx-max-height: 1px;
+    -fx-background-color: #344B59;
+}
 
-    -fx-background-color: #263A46;
+.country-scroll, .country-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.country-scroll .scroll-bar:vertical {
+    -fx-background-color: #101E27;
+    -fx-pref-width: 9px;
+}
+
+.country-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #587282;
+    -fx-background-radius: 5px;
+}
+
+.country-content {
+    -fx-padding: 0 7px 3px 0;
 }
 
 .country-heading {
     -fx-alignment: CENTER_LEFT;
-    -fx-spacing: 12px;
+    -fx-spacing: 10px;
     -fx-padding: 4px 0;
 }
 
 .country-flag {
-    -fx-fit-width: 42px;
-    -fx-fit-height: 28px;
-
+    -fx-fit-width: 48px;
+    -fx-fit-height: 32px;
     -fx-preserve-ratio: true;
     -fx-smooth: true;
 }
 
 .country-name {
     -fx-text-fill: #F1F3F5;
-    -fx-font-size: 17px;
+    -fx-font-size: 25px;
     -fx-font-weight: bold;
 }
 
 .country-status {
     -fx-text-fill: #FFFFFF;
-    -fx-font-size: 9px;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-
     -fx-background-color: #A70F1B;
-    -fx-background-radius: 3px;
-    -fx-padding: 3px 7px;
+    -fx-background-radius: 4px;
+    -fx-padding: 3px 6px;
 }
 
 .country-description {
-    -fx-text-fill: #9BAFBE;
-    -fx-font-size: 10px;
+    -fx-text-fill: #D0DEE7;
+    -fx-font-size: 16px;
     -fx-padding: 2px 0 4px 0;
-
-    /* Bloco fixo de três linhas. */
-
     -fx-alignment: TOP_LEFT;
-    -fx-pref-height: 42px;
-    -fx-min-height: 42px;
-    -fx-max-height: 42px;
+    /* A altura acompanha o texto; não limita a descrição a três linhas. */
 }
 
 .country-data-row {
     -fx-alignment: CENTER_LEFT;
-    -fx-spacing: 5px;
-    -fx-padding: 2px 0;
+    -fx-spacing: 8px;
+    -fx-padding: 3px 6px;
+    -fx-background-color: #101E27;
+    -fx-background-radius: 4px;
 }
 
-.country-data-row Label {
-    -fx-text-fill: #AFC0CD;
-    -fx-font-size: 10px;
+.country-data-row .label {
+    -fx-text-fill: #C5D4DE;
+    -fx-font-size: 15px;
 }
 
 .country-data-row .data-value {
-    -fx-text-fill: #E2E7EB;
+    -fx-text-fill: #F1F3F5;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_RIGHT;
 }
 
-.section-label {
-    -fx-text-fill: #B7C8D2;
-    -fx-font-size: 9px;
+.country-panel .section-label {
+    -fx-text-fill: #E3EDF3;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
-
-    -fx-padding: 5px 0 1px 0;
+    -fx-padding: 6px 0 2px 0;
 }
 
-.details-button {
+.country-panel .details-button {
     -fx-alignment: CENTER;
-    -fx-spacing: 12px;
-
-    -fx-pref-height: 35px;
-    -fx-min-height: 35px;
-
+    -fx-spacing: 10px;
+    -fx-pref-height: 40px;
+    -fx-min-height: 40px;
     -fx-padding: 0 8px;
-    -fx-background-color: transparent;
-
+    -fx-background-color: rgba(184, 13, 23, 0.14);
+    -fx-background-radius: 5px;
     -fx-border-color: #B80D17;
     -fx-border-width: 1px;
-    -fx-border-radius: 4px;
-
+    -fx-border-radius: 5px;
     -fx-cursor: hand;
 }
 
-.details-button Label {
-    -fx-text-fill: #FF3540;
-    -fx-font-size: 11px;
+.country-panel .details-button .label {
+    -fx-text-fill: #FF646D;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
-.details-button:hover {
-    -fx-background-color: rgba(184, 13, 23, 0.18);
+.country-panel .details-button:hover {
+    -fx-background-color: rgba(184, 13, 23, 0.30);
 }
 
 /* =========================================
@@ -341,8 +347,9 @@
    ========================================= */
 
 .news-panel {
-    -fx-pref-width: 320px;
-    -fx-max-width: 320px;
+    -fx-pref-width: 360px;
+    -fx-min-width: 360px;
+    -fx-max-width: 360px;
 
     -fx-padding: 10px 12px;
     -fx-spacing: 8px;

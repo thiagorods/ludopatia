@@ -87,7 +87,7 @@ public class MainViewController {
      */
     private static final double MARGEM_PAINEIS = 15;
     private static final double LARGURA_MENU_LATERAL = 243;
-    private static final double LARGURA_PAINEL_PAIS = 230;
+    private static final double LARGURA_PAINEL_PAIS = 360;
     private static final double FOLGA_ENTRE_PAINEL_E_MAPA = 16;
 
     // -----------------------------------------------------------
@@ -234,7 +234,8 @@ public class MainViewController {
         atualizarDataPartida(0);
 
         dicaDescricao.setWrapText(true);
-        dicaDescricao.setMaxWidth(320);
+        dicaDescricao.setMaxWidth(360);
+        dicaDescricao.setStyle("-fx-font-size: 16px;");
 
         Tooltip.install(countryDescription, dicaDescricao);
 
@@ -493,8 +494,6 @@ public class MainViewController {
                 )
         );
 
-        countryFlag.getStyleClass().clear();
-        countryFlag.setStyle("country-flag");
     }
 
     private static String formatarAtributo(int valor) {

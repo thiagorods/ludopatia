@@ -56,9 +56,9 @@
             styleClass="strategy-details"
             visible="false"
             managed="false"
-            minWidth="310.0"
-            prefWidth="350.0"
-            maxWidth="350.0"
+            minWidth="330.0"
+            prefWidth="390.0"
+            maxWidth="390.0"
             minHeight="0.0">
 
          <!-- Cabeçalho do painel -->
